@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora Lash Premium</title>
+<meta name="description" content="Descubra quanto cobrar pela sua aplicacao de cilios: cruza o seu custo real com o preco praticado na sua regiao.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF8F3">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Calculadora Lash Premium">
+<meta property="og:description" content="Descubra quanto cobrar pela sua aplicacao de cilios: cruza o seu custo real com o preco praticado na sua regiao.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%90</text></svg>">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  button,input{font:inherit;color:inherit}
+  img,svg{display:block;max-width:100%}
+</style>
+</head>
+<body><style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+  :root {
+    --cream:#FBF8F3; --card:#FFFFFF; --card-2:#FDFCFA;
+    --wine:#4E1338; --wine-2:#6B1B45; --magenta:#A32359; --magenta-2:#B8306A;
+    --gold:#D69A2C; --gold-ink:#9A6B12; --butter:#FCF4D8; --butter-2:#FAEFC6;
+    --pink-50:#FBEEF3; --pink-100:#F3D9E4;
+    --ink:#3A3238; --ink-2:#5C525A; --muted:#8E838A;
+    --line:#EDE6DE; --line-2:#DED4CA;
+    --shadow:0 10px 34px rgba(78,19,56,.07), 0 2px 6px rgba(78,19,56,.04);
+    --r-xl:26px; --r-lg:18px; --r-md:14px;
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Poppins', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans);
+    font-size:16px; font-weight:400; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:520px; margin:0 auto; padding:26px 16px 60px; }
+
+  /* ---------- cabeçalho ---------- */
+  .brand { text-align:center; margin-bottom:20px; }
+  .brand .kicker { font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--magenta); font-weight:600; margin:0 0 4px; }
+  .brand h1 { font-family:var(--serif); font-weight:700; color:var(--wine);
+    font-size:clamp(28px,7.5vw,34px); letter-spacing:-.01em; line-height:1.1; margin:0; }
+  .steps { display:flex; gap:8px; justify-content:center; margin-top:14px; }
+  .steps i { width:34px; height:5px; border-radius:99px; background:var(--pink-100); transition:background .25s; }
+  .steps i.done { background:var(--gold); }
+  .steps i.now { background:var(--wine); }
+
+  /* ---------- cartão ---------- */
+  .sheet { background:var(--card); border:1px solid var(--line); border-radius:var(--r-xl);
+    box-shadow:var(--shadow); padding:26px 22px 24px; }
+  .back { background:none; border:none; padding:0; margin:0 0 14px; cursor:pointer;
+    font-family:inherit; font-size:14px; font-weight:500; color:var(--wine-2); }
+  .back:hover { color:var(--magenta); }
+  .eyebrow { font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--gold-ink);
+    font-weight:600; margin:0 0 7px; }
+  .ghost { display:block; margin:13px auto 0; background:none; border:none; color:var(--magenta);
+    font-family:inherit; font-size:13.5px; cursor:pointer; text-decoration:underline;
+    text-underline-offset:3px; text-decoration-thickness:1px; }
+  .ghost:hover { color:var(--wine); }
+  .sheet h2 { font-family:var(--serif); font-weight:700; color:var(--wine);
+    font-size:clamp(21px,5.5vw,25px); letter-spacing:-.01em; line-height:1.2; margin:0 0 4px; }
+  .sheet .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
+
+  .field { margin-bottom:22px; }
+  .field:last-of-type { margin-bottom:0; }
+  label.tag { display:block; font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--magenta); font-weight:600; margin-bottom:10px; }
+  .hint { font-size:12.5px; line-height:1.5; color:var(--muted); margin:9px 0 0; }
+  .hint b { color:var(--wine-2); font-weight:500; }
+
+  /* ---------- opções em pílula ---------- */
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opts.one { grid-template-columns:1fr; }
+  .opt { background:var(--card-2); border:1.5px solid var(--line-2); border-radius:99px;
+    padding:13px 14px; font-family:inherit; font-size:14px; font-weight:400; color:var(--ink);
+    text-align:center; cursor:pointer; transition:border-color .16s, background .16s, color .16s; }
+  .opt:hover { border-color:var(--magenta); }
+  .opt.on { border-color:var(--wine); background:var(--wine); color:#fff; font-weight:500; }
+  .opt small { display:block; font-size:11px; opacity:.72; margin-top:1px; font-weight:400; }
+
+  /* ---------- campos amarelos (o que ela edita) ---------- */
+  .butter { background:var(--butter); border:1.5px solid var(--butter-2); border-radius:var(--r-md);
+    padding:14px 16px; display:flex; align-items:center; gap:10px; transition:border-color .16s; }
+  .butter:focus-within { border-color:var(--gold); }
+  .butter .rs { font-size:15px; font-weight:600; color:var(--magenta); }
+  .butter input { flex:1; width:100%; background:none; border:none; outline:none; padding:0;
+    font-family:inherit; font-size:19px; font-weight:500; color:var(--wine); -moz-appearance:textfield; }
+  .butter input::-webkit-outer-spin-button, .butter input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  .butter input::placeholder { color:#C4AE7A; font-weight:400; }
+
+  .stepper { background:var(--butter); border:1.5px solid var(--butter-2); border-radius:var(--r-md);
+    padding:9px 10px; display:flex; align-items:center; justify-content:space-between; gap:10px; max-width:230px; }
+  .stepper button { width:38px; height:38px; border-radius:99px; border:none; background:var(--card);
+    color:var(--wine); font-family:inherit; font-size:20px; font-weight:500; line-height:1; cursor:pointer;
+    box-shadow:0 1px 3px rgba(78,19,56,.10); transition:transform .1s; }
+  .stepper button:active { transform:scale(.93); }
+  .stepper .val { flex:1; text-align:center; font-size:17px; font-weight:500; color:var(--wine);
+    font-variant-numeric:tabular-nums; }
+
+  /* ---------- disclosure "opcional" ---------- */
+  .more { margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }
+  .more > summary { list-style:none; cursor:pointer; font-size:14px; font-weight:500; color:var(--magenta);
+    display:flex; align-items:center; gap:7px; }
+  .more > summary::-webkit-details-marker { display:none; }
+  .more > summary::before { content:"›"; font-size:17px; line-height:1; transition:transform .18s; }
+  .more[open] > summary::before { transform:rotate(90deg); }
+  .more .inner { padding-top:18px; }
+
+  /* ---------- botão ---------- */
+  .cta { width:100%; margin-top:24px; border:none; border-radius:99px; padding:17px;
+    background:linear-gradient(105deg, var(--wine) 0%, var(--magenta) 100%); color:#fff;
+    font-family:inherit; font-size:16px; font-weight:600; letter-spacing:.005em; cursor:pointer;
+    box-shadow:0 6px 18px rgba(120,30,80,.20); transition:filter .16s, box-shadow .16s; }
+  .cta:hover { filter:brightness(1.07); }
+  .cta[disabled] { background:linear-gradient(105deg,#D6BCC8,#C9A9BA); box-shadow:none; cursor:default; filter:none; }
+
+  /* ---------- resultado ---------- */
+  .ctx { text-align:center; color:var(--muted); font-size:14px; margin:0 0 6px; }
+  .price-lead { text-align:center; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--magenta); font-weight:600; margin:0 0 6px; }
+  .price { display:flex; align-items:baseline; justify-content:center; gap:13px; margin:0; }
+  .price .rs { font-family:var(--serif); font-size:clamp(20px,5vw,25px); font-weight:600; color:var(--wine); }
+  .price .n { font-family:var(--serif); font-size:clamp(46px,13vw,62px); font-weight:700; color:var(--wine);
+    letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums; }
+  .range { text-align:center; font-size:12.5px; color:var(--muted); margin:9px 0 0; }
+
+  .badge { display:block; width:fit-content; max-width:100%; margin:15px auto 0; padding:8px 17px;
+    border-radius:99px; border:1.5px dashed var(--gold); background:var(--butter);
+    font-size:13px; font-weight:500; color:var(--gold-ink); text-align:center; }
+  .badge.alert { border-color:#C2603A; background:#FBEBE2; color:#9E4520; }
+
+  .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:22px; }
+  .trio div { border-radius:var(--r-md); padding:13px 8px; text-align:center; }
+  .trio .t { font-size:10px; letter-spacing:.11em; text-transform:uppercase; font-weight:600; margin-bottom:3px; }
+  .trio .v { font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .trio .min { background:var(--pink-50); color:var(--magenta); }
+  .trio .min .t { color:#C08AA4; }
+  .trio .min.stuck { background:#FBEBE2; color:#9E4520; }
+  .trio .min.stuck .t { color:#C2603A; }
+  .trio .mkt { background:var(--pink-100); color:var(--wine-2); }
+  .trio .mkt .t { color:#A8748E; }
+  .trio .ideal { background:var(--wine); color:#fff; }
+  .trio .ideal .t { color:#D9B7C9; }
+
+  .triofoot { font-size:12.5px; line-height:1.55; color:var(--ink-2); margin:12px 0 0; }
+  .triofoot b { color:var(--wine); font-weight:600; }
+
+  /* régua piso → teto */
+  .ruler-box { margin-top:22px; }
+  .ruler { position:relative; height:34px; }
+  .ruler .track { position:absolute; top:14px; left:0; right:0; height:8px; border-radius:99px;
+    background:var(--pink-50); overflow:hidden; }
+  .ruler .band { position:absolute; top:0; bottom:0;
+    background:linear-gradient(90deg, var(--pink-100), var(--magenta)); }
+  .ruler .below { position:absolute; top:0; bottom:0; left:0;
+    background:repeating-linear-gradient(-45deg,#F0DCD2 0 5px,transparent 5px 10px); border-right:1.5px solid #C2603A; }
+  .pin { position:absolute; top:6px; width:4px; height:24px; border-radius:3px; background:var(--wine); transform:translateX(-2px); }
+  .pin.today { background:var(--gold); width:3px; }
+  .ends { display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);
+    font-variant-numeric:tabular-nums; margin-top:-2px; }
+  .ruler-foot { font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.5; }
+
+  /* veredito */
+  .verdict { border-radius:var(--r-lg); padding:17px 18px; margin-top:20px; border:1px solid; }
+  .verdict h3 { font-family:var(--serif); font-size:18px; font-weight:700; margin:0 0 5px; letter-spacing:-.01em; }
+  .verdict p { margin:0; font-size:14px; line-height:1.55; color:var(--ink-2); }
+  .verdict .big { display:block; font-size:clamp(26px,7vw,33px); font-weight:600; margin:9px 0 3px;
+    letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .verdict.gain { background:var(--butter); border-color:var(--gold); }
+  .verdict.gain h3, .verdict.gain .big { color:var(--gold-ink); }
+  .verdict.alert { background:#FBEBE2; border-color:#DDA88C; }
+  .verdict.alert h3, .verdict.alert .big { color:#9E4520; }
+  .verdict.ok { background:var(--pink-50); border-color:var(--pink-100); }
+  .verdict.ok h3, .verdict.ok .big { color:var(--wine); }
+
+  /* blocos brancos do resultado */
+  .block { background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:18px 18px 16px; margin-top:14px; box-shadow:0 3px 12px rgba(78,19,56,.04); }
+  .block h4 { font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--magenta);
+    font-weight:600; margin:0 0 12px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px; }
+  .tab { background:var(--card-2); border:1.5px solid var(--line-2); border-radius:99px; padding:7px 13px;
+    font-family:inherit; font-size:12.5px; color:var(--ink-2); cursor:pointer; transition:all .16s; }
+  .tab.on { border-color:var(--wine); background:var(--wine); color:#fff; font-weight:500; }
+  .speech { background:var(--card-2); border:1px solid var(--line); border-radius:var(--r-md);
+    padding:15px 16px; font-size:14px; line-height:1.62; white-space:pre-wrap; color:var(--ink-2); }
+  .copyrow { display:flex; align-items:center; gap:11px; margin-top:12px; }
+  .copy { border:none; border-radius:99px; padding:10px 20px; background:var(--wine); color:#fff;
+    font-family:inherit; font-size:13px; font-weight:500; cursor:pointer; }
+  .copy:hover { background:var(--magenta); }
+  .copied { font-size:12.5px; color:var(--magenta); opacity:0; transition:opacity .2s; }
+  .copied.on { opacity:1; }
+  .note { font-size:12px; color:var(--muted); margin:11px 0 0; line-height:1.5; }
+
+  .line { display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:9px 0; border-bottom:1px solid var(--line); }
+  .line:last-of-type { border-bottom:none; }
+  .line .k { font-size:13.5px; color:var(--ink-2); }
+  .line .v { font-size:15px; font-weight:600; color:var(--wine); font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+  details.fold { background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg);
+    margin-top:14px; overflow:hidden; box-shadow:0 3px 12px rgba(78,19,56,.04); }
+  details.fold > summary { list-style:none; cursor:pointer; padding:16px 18px; font-size:14px;
+    font-weight:500; color:var(--wine); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  details.fold > summary::-webkit-details-marker { display:none; }
+  details.fold > summary::after { content:"+"; color:var(--magenta); font-size:18px; line-height:1; }
+  details.fold[open] > summary::after { content:"–"; }
+  details.fold .inner { padding:0 18px 18px; }
+
+  /* projeção do mês */
+  .projgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .projgrid.solo { grid-template-columns:1fr; }
+  .projgrid .col { border-radius:var(--r-md); padding:14px 12px; background:var(--card-2); border:1px solid var(--line); }
+  .projgrid .col.now { background:var(--pink-50); border-color:var(--pink-100); }
+  .projgrid .ct { font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; margin:0 0 5px; }
+  .projgrid .cv { font-size:21px; font-weight:600; color:var(--wine); margin:0;
+    font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .projgrid .col.now .cv { color:var(--magenta); }
+  .projgrid .cs { font-size:11.5px; color:var(--muted); margin:4px 0 0; line-height:1.4; }
+  .projdelta { background:var(--butter); border:1.5px solid var(--gold); border-radius:var(--r-md);
+    padding:13px 15px; margin:11px 0 0; font-size:14px; color:var(--gold-ink); line-height:1.5; }
+  .projdelta b { font-size:19px; font-weight:600; }
+  .proj .line { margin-top:12px; }
+
+  /* bônus — o kit de mensagens */
+  .bonus { background:var(--wine); border-radius:var(--r-lg); padding:22px 20px 20px; margin-top:14px;
+    box-shadow:0 8px 24px rgba(78,19,56,.18); }
+  .bonus .t { font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:#E7B96A;
+    font-weight:600; margin:0 0 8px; }
+  .bonus h3 { font-family:var(--serif); font-size:21px; font-weight:700; color:#fff; margin:0 0 8px;
+    letter-spacing:-.01em; line-height:1.25; }
+  .bonus p { font-size:14px; line-height:1.55; color:#E4CEDA; margin:0 0 16px; }
+  .bonus a { display:block; text-align:center; text-decoration:none; border-radius:99px; padding:15px;
+    background:var(--butter); color:var(--wine); font-size:15px; font-weight:600;
+    transition:filter .16s; }
+  .bonus a:hover { filter:brightness(1.05); }
+  .teaser { font-size:12.5px; color:var(--magenta); margin:11px 0 0; font-weight:500; }
+  .teaser a { color:inherit; }
+
+  .again { display:block; margin:22px auto 0; background:none; border:none; color:var(--muted);
+    font-family:inherit; font-size:14px; cursor:pointer; }
+  .again:hover { color:var(--magenta); }
+
+  :focus-visible { outline:2.5px solid var(--magenta); outline-offset:2px; border-radius:8px; }
+  .hide { display:none !important; }
+
+  @media (max-width:380px) {
+    .opts { grid-template-columns:1fr; }
+    .trio .v { font-size:13.5px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="brand">
+    <p class="kicker">Calculadora</p>
+    <h1>Lash Premium</h1>
+    <div class="steps"><i id="s1" class="now"></i><i id="s2"></i><i id="s3"></i></div>
+  </div>
+
+  <!-- ============ PASSO 1 ============ -->
+  <div class="sheet" id="p1">
+    <p class="eyebrow">01 · O atendimento</p>
+    <h2>Sobre o atendimento</h2>
+    <p class="sub">Começa pelo serviço que você vai precificar.</p>
+
+    <div class="field">
+      <label class="tag">Qual técnica?</label>
+      <div class="opts" id="gTec">
+        <button class="opt" data-v="130" data-n="fio a fio"          data-k="fioafio"    data-t="1.5">Fio a fio</button>
+        <button class="opt" data-v="148" data-n="híbrido"            data-k="hibrido"    data-t="1.5">Híbrido</button>
+        <button class="opt" data-v="148" data-n="volume brasileiro"  data-k="brasileiro" data-t="2">Volume brasileiro</button>
+        <button class="opt" data-v="175" data-n="volume russo"       data-k="russo"      data-t="2">Volume russo</button>
+        <button class="opt" data-v="225" data-n="mega volume"        data-k="mega"       data-t="3">Mega volume</button>
+      </div>
+      <p class="hint">Manutenção e remoção a gente calcula sozinho no fim, a partir desse serviço.</p>
+    </div>
+
+    <div class="field">
+      <label class="tag">Tempo do atendimento</label>
+      <div class="stepper">
+        <button type="button" id="tMinus" aria-label="menos tempo">−</button>
+        <span class="val" id="tVal">2,0 h</span>
+        <button type="button" id="tPlus" aria-label="mais tempo">+</button>
+      </div>
+      <p class="hint" id="tHint">Do oi ao tchau: preparo, aplicação e o tempo de arrumar a maca pra próxima.</p>
+    </div>
+
+    <button class="cta" id="go1" disabled>Próximo: os custos</button>
+    <button class="ghost" id="demo">Ver um exemplo preenchido</button>
+  </div>
+
+  <!-- ============ PASSO 2 ============ -->
+  <div class="sheet hide" id="p2">
+    <button class="back" id="back2">← voltar</button>
+    <p class="eyebrow">02 · Os custos</p>
+    <h2>Custos desse atendimento</h2>
+    <p class="sub">Só o que muda de cliente pra cliente. Chute honesto vale — dá pra corrigir depois e calcular de novo.</p>
+
+    <div class="field">
+      <label class="tag">Quanto você gasta de material?</label>
+      <div class="butter"><span class="rs">R$</span><input type="number" id="material" inputmode="decimal" min="0" max="300" placeholder="15"></div>
+      <p class="hint">Fios, cola, primer, pad, fita, descartáveis — por cliente. Quase ninguém sabe de cabeça: a maioria fica entre <b>R$ 10 e R$ 25</b>.</p>
+    </div>
+
+    <div class="field">
+      <label class="tag">Sua cidade</label>
+      <div class="opts one" id="gPraca">
+        <button class="opt" data-v="1.00" data-s="Capital">Capital ou região metropolitana do Sul/Sudeste</button>
+        <button class="opt" data-v="0.95" data-s="Interior forte">Interior com dinheiro girando<small>Blumenau, Ribeirão Preto</small></button>
+        <button class="opt" data-v="0.90" data-s="Cidade média">Cidade média do interior<small>Campinas, Juiz de Fora</small></button>
+        <button class="opt" data-v="0.82" data-s="Cidade pequena">Cidade pequena ou bairro de periferia</button>
+        <button class="opt" data-v="0.78" data-s="Capital N/NE/CO">Capital do Norte, Nordeste ou Centro-Oeste</button>
+      </div>
+      <p class="hint">Tabela da internet dá um preço só pro Brasil inteiro. Aí a menina de Goiânia recebe preço de São Paulo e a cliente some.</p>
+    </div>
+
+    <div class="field">
+      <label class="tag">Quanto você cobra hoje nesse serviço?</label>
+      <div class="butter"><span class="rs">R$</span><input type="number" id="hoje" inputmode="decimal" min="0" max="2000" placeholder="120"></div>
+      <p class="hint">É com esse número que a gente calcula quanto você está deixando na mesa por mês. Se está começando agora e ainda não cobra, deixa em branco.</p>
+    </div>
+
+    <div class="field">
+      <label class="tag">Quantas clientes você atende por semana?</label>
+      <div class="stepper">
+        <button type="button" id="cMinus" aria-label="menos clientes">−</button>
+        <span class="val" id="cVal">5 por semana</span>
+        <button type="button" id="cPlus" aria-label="mais clientes">+</button>
+      </div>
+      <p class="hint">Conta a semana normal, não a cheia. É com isso que a gente projeta o seu mês.</p>
+    </div>
+
+    <details class="more">
+      <summary>Estamos usando R$ 40 por hora e 30% de lucro — ajustar</summary>
+      <div class="inner">
+        <div class="field">
+          <label class="tag">Quanto você quer ganhar por hora?</label>
+          <div class="butter"><span class="rs">R$</span><input type="number" id="hora" inputmode="decimal" min="0" max="1000" placeholder="40"></div>
+          <p class="hint">É o que fica pra você, não o que a cliente paga. Quem tira <b>R$ 3.000 por mês</b> atendendo <b>4 dias de 6 horas</b> está ganhando por volta de <b>R$ 31 por hora</b>.</p>
+        </div>
+        <div class="field">
+          <label class="tag">Quanto de lucro por cima?</label>
+          <div class="opts" id="gMargem">
+            <button class="opt" data-v="0.20">20%</button>
+            <button class="opt on" data-v="0.30">30%</button>
+            <button class="opt" data-v="0.40">40%</button>
+            <button class="opt" data-v="0.50">50%</button>
+          </div>
+          <p class="hint">Esse dinheiro fica no caixa do negócio, não no seu bolso: é o que repõe material, paga curso, troca a maca e segura mês fraco. Se não souber, deixa <b>30%</b>.</p>
+        </div>
+      </div>
+    </details>
+
+    <button class="cta" id="go2" disabled>Ver meu preço</button>
+  </div>
+
+  <!-- ============ PASSO 3 — RESULTADO ============ -->
+  <div class="hide" id="p3">
+    <div class="sheet">
+      <button class="back" id="back3">← ajustar valores</button>
+
+      <p class="ctx" id="rCtx">—</p>
+      <p class="price-lead" id="rLead">Seu preço ideal</p>
+      <p class="price"><span class="rs">R$</span><span class="n" id="rPrice">—</span></p>
+      <p class="range" id="rRange">—</p>
+      <span class="badge" id="rBadge">—</span>
+
+      <div class="trio">
+        <div class="min"><div class="t">Seu mínimo</div><div class="v" id="tMin">—</div></div>
+        <div class="mkt"><div class="t">Meio da cidade</div><div class="v" id="tMkt">—</div></div>
+        <div class="ideal"><div class="t">Seu preço</div><div class="v" id="tIdeal">—</div></div>
+      </div>
+
+      <p class="triofoot" id="rTrioFoot">—</p>
+
+      <div class="ruler-box">
+        <div class="ruler">
+          <div class="track"><div class="below" id="rBelow"></div><div class="band" id="rBand"></div></div>
+          <div class="pin" id="rPin"></div><div class="pin today" id="rPinToday" hidden></div>
+        </div>
+        <div class="ends"><span id="rLow">—</span><span id="rHigh">—</span></div>
+        <p class="ruler-foot" id="rulerFoot"></p>
+      </div>
+
+      <div class="verdict" id="rVerdict"></div>
+    </div>
+
+    <div class="block proj">
+      <h4 id="projTitle">Se você cobrar esse valor</h4>
+      <div class="projgrid">
+        <div class="col" id="projHojeCol">
+          <p class="ct">Hoje</p>
+          <p class="cv" id="projHoje">—</p>
+          <p class="cs" id="projHojeSub">—</p>
+        </div>
+        <div class="col now">
+          <p class="ct">Com o preço novo</p>
+          <p class="cv" id="projNovo">—</p>
+          <p class="cs" id="projNovoSub">—</p>
+        </div>
+      </div>
+      <p class="projdelta" id="projDelta" hidden>—</p>
+      <div class="line"><span class="k" id="projBaseK">Atendimentos no mês</span><span class="v" id="projBase">—</span></div>
+      <p class="note" id="projNota">—</p>
+    </div>
+
+    <div class="block">
+      <h4>O que dizer quando ela achar caro</h4>
+      <div class="tabs" id="rTabs">
+        <button class="tab on" data-s="caro">“Tá caro”</button>
+        <button class="tab" data-s="concorrente">“Fulana cobra menos”</button>
+        <button class="tab" data-s="aumento">Avisar do aumento</button>
+        <button class="tab" data-s="desconto">Pedido de desconto</button>
+      </div>
+      <div class="speech" id="rSpeech">—</div>
+      <div class="copyrow"><button class="copy" id="rCopy">Copiar</button><span class="copied" id="rCopied">Copiado ✓</span></div>
+      <p class="note">Nenhum desses dá desconto. Todos oferecem uma opção mais barata — porque desconto ensina a cliente a pedir desconto na próxima.</p>
+      <p class="teaser" id="rTeaser" hidden>Esse é um dos 14 textos do seu kit — tem um pra cada tipo de cliente. <a href="#bonus">Ver o kit ↓</a></p>
+    </div>
+
+    <div class="bonus" id="bonus">
+      <p class="t">Seu bônus</p>
+      <h3>Agora falta avisar suas clientes</h3>
+      <p>14 mensagens prontas pra falar do preço novo sem climão: a cliente fiel, a que só faz manutenção, a que reclama, a que pede pra parcelar, a que sumiu — mais os textos de stories e lista de transmissão.</p>
+      <a id="bonusLink" href="#" target="_blank" rel="noopener">Ver as mensagens prontas</a>
+    </div>
+
+    <details class="fold" open>
+      <summary>Manutenção e remoção</summary>
+      <div class="inner">
+        <div class="line"><span class="k">Manutenção até 15 dias</span><span class="v" id="rM15">—</span></div>
+        <div class="line"><span class="k">Manutenção de 16 a 21 dias</span><span class="v" id="rM21">—</span></div>
+        <div class="line"><span class="k">De 22 dias em diante</span><span class="v" id="rM22">—</span></div>
+        <div class="line"><span class="k">Remoção</span><span class="v" id="rRem">—</span></div>
+        <p class="note" id="rServFoot"></p>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>De onde saiu esse número</summary>
+      <div class="inner">
+        <div class="line"><span class="k">Seu mínimo (material + hora + lucro)</span><span class="v" id="sPiso">—</span></div>
+        <div class="line"><span class="k">Preço do meio na sua cidade</span><span class="v" id="sMed">—</span></div>
+        <div class="line"><span class="k">Faixa que a sua cidade paga</span><span class="v" id="sFaixa">—</span></div>
+        <div class="line"><span class="k">Sobra, já pagando material, taxa e a sua hora</span><span class="v" id="sLucro">—</span></div>
+        <p class="note">A faixa vem de mais de 30 preços que profissionais publicaram em 12 cidades, em julho — não é tabela de blog. No Norte e Nordeste temos menos dado; se você atende lá, corrige no campo abaixo.</p>
+        <div class="field" style="margin-top:16px">
+          <label class="tag">O que cobram na sua cidade por esse serviço</label>
+          <div class="butter"><span class="rs">R$</span><input type="number" id="cMercado" inputmode="decimal" min="0" max="3000" placeholder="140"></div>
+          <p class="hint">Olha 3 perfis parecidos com o seu e põe o do meio. Isso vale mais que qualquer estimativa nossa.</p>
+        </div>
+        <button class="cta" id="cRecalc" style="margin-top:14px">Recalcular com esse valor</button>
+      </div>
+    </details>
+
+    <button class="again" id="rAgain">↺ Mudar minhas respostas</button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= a lógica — idêntica à v6 ================= */
+  // onde mora o PDF do kit de mensagens. Deixe o arquivo ao lado do index.html
+  // e este caminho ja funciona; troque por uma URL se for hospedar em outro lugar.
+  var LINK_BONUS = "kit-mensagens-transicao.pdf";
+
+  var TAXA = 0.05;                       // maquininha / imposto medio
+  var MANUT = { d15:0.54, d21:0.64, d22:0.70 };
+  var TETO_MANUT = 0.85, TETO_REMOCAO = 0.45;
+  var TEMPO_MANUT = 0.55, BASE_REMOCAO = 45, TEMPO_REMOCAO = 0.5;
+
+  var A = { tecnica:null, praca:null, tempo:2, material:15, hora:40, margem:0.30,
+            hoje:0, mercadoCustom:0, porSemana:5, atendimentos:20, momento:0.55 };
+  var tecNome = "", tecKey = "brasileiro", pracaNome = "", tempoTocado = false;
+
+  function el(id) { return document.getElementById(id); }
+  function brl(v) { return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
+  function r5(v) { return Math.round(v / 5) * 5; }
+  function tTxt(t) { return t.toFixed(1).replace(".", ",") + " h"; }
+  function tFala(t) {
+    var h = Math.floor(t), m = Math.round((t - h) * 60);
+    return m ? (h + "h" + (m < 10 ? "0" : "") + m) : (h + "h");
+  }
+  function num(id, fb) { var v = parseFloat(el(id).value); return isNaN(v) || v < 0 ? fb : v; }
+
+  // PISO: material + a hora dela + lucro, taxa da maquininha por fora.
+  // TETO: o que a cidade dela paga, dos preços reais coletados.
+  // O piso sozinho é desejo (pede R$200/h e ele estoura); o teto é o freio.
+  function compute() {
+    var base = A.tecnica || 148, praca = A.praca || 1;
+    var tempo = A.tempo, material = A.material, hora = A.hora, margem = A.margem;
+
+    var mediana = A.mercadoCustom > 0 ? A.mercadoCustom : base * praca;
+    var mercadoMin = mediana * 0.85, mercadoMax = mediana * 1.25;
+
+    var custoDireto = material + hora * tempo;
+    var piso = custoDireto * (1 + margem) / (1 - TAXA);
+
+    var chao = Math.max(piso, mercadoMin);
+    var conflito = chao >= mercadoMax;
+    var recomendado = conflito ? mercadoMax : chao + A.momento * (mercadoMax - chao);
+
+    var tempoManut = Math.max(0.75, tempo * TEMPO_MANUT);
+    var pisoManut = (material * 0.5 + hora * tempoManut) * (1 + margem) / (1 - TAXA);
+    var tetoManut = recomendado * TETO_MANUT;
+    function mnt(p) { return Math.min(Math.max(recomendado * p, pisoManut), tetoManut); }
+    var pisoRemocao = (5 + hora * TEMPO_REMOCAO) * (1 + margem) / (1 - TAXA);
+
+    return {
+      base:base, praca:praca, mediana:mediana, mercadoMin:mercadoMin, mercadoMax:mercadoMax,
+      custoDireto:custoDireto, piso:piso, recomendado:recomendado, conflito:conflito,
+      tempo:tempo, material:material, hora:hora, margem:margem, custom:A.mercadoCustom > 0,
+      sobra: recomendado * (1 - TAXA) - custoDireto,
+      manut:{ d15:mnt(MANUT.d15), d21:mnt(MANUT.d21), d22:mnt(MANUT.d22) },
+      pisoManut:pisoManut, tempoManut:tempoManut, manutNoTeto: pisoManut >= tetoManut,
+      remocao: Math.min(Math.max(pisoRemocao, BASE_REMOCAO * praca), recomendado * TETO_REMOCAO)
+    };
+  }
+
+  /* ================= navegação entre os 3 passos ================= */
+  function step(n) {
+    el("p1").classList.toggle("hide", n !== 1);
+    el("p2").classList.toggle("hide", n !== 2);
+    el("p3").classList.toggle("hide", n !== 3);
+    for (var i = 1; i <= 3; i++) {
+      var d = el("s" + i);
+      d.className = i < n ? "done" : (i === n ? "now" : "");
+    }
+    window.scrollTo({ top:0, behavior:"auto" });
+  }
+
+  /* ================= entradas ================= */
+  function pick(id, fn) {
+    var box = el(id), btns = box.querySelectorAll(".opt");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        for (var k = 0; k < btns.length; k++) btns[k].classList.remove("on");
+        this.classList.add("on");
+        fn(this);
+      });
+    }
+  }
+
+  pick("gTec", function (b) {
+    A.tecnica = parseFloat(b.getAttribute("data-v"));
+    tecNome = b.getAttribute("data-n");
+    tecKey = b.getAttribute("data-k");
+    if (!tempoTocado) {
+      A.tempo = parseFloat(b.getAttribute("data-t"));
+      el("tVal").textContent = tTxt(A.tempo);
+      el("tHint").innerHTML = "Já marcamos <b>" + tFala(A.tempo) +
+        "</b>, que é o mais comum nesse serviço. Se o seu é diferente, muda aí.";
+    }
+    el("go1").disabled = false;
+  });
+
+  function bumpTempo(d) {
+    A.tempo = Math.min(6, Math.max(0.5, Math.round((A.tempo + d) * 2) / 2));
+    tempoTocado = true;
+    el("tVal").textContent = tTxt(A.tempo);
+    el("tHint").textContent = "Do oi ao tchau: preparo, aplicação e o tempo de arrumar a maca pra próxima.";
+  }
+  el("tMinus").addEventListener("click", function () { bumpTempo(-0.5); });
+  el("tPlus").addEventListener("click", function () { bumpTempo(0.5); });
+
+  function bumpClientes(d) {
+    A.porSemana = Math.min(40, Math.max(1, A.porSemana + d));
+    A.atendimentos = A.porSemana * 4;
+    el("cVal").textContent = A.porSemana + " por semana";
+  }
+  el("cMinus").addEventListener("click", function () { bumpClientes(-1); });
+  el("cPlus").addEventListener("click", function () { bumpClientes(1); });
+
+  pick("gPraca", function (b) {
+    A.praca = parseFloat(b.getAttribute("data-v"));
+    pracaNome = b.getAttribute("data-s") || "";
+    el("go2").disabled = false;
+  });
+  pick("gMargem", function (b) { A.margem = parseFloat(b.getAttribute("data-v")); });
+
+  el("bonusLink").setAttribute("href", LINK_BONUS);
+
+  el("go1").addEventListener("click", function () { step(2); });
+
+  // exemplo preenchido: pra quem trava no primeiro campo
+  el("demo").addEventListener("click", function () {
+    el("gTec").querySelectorAll(".opt")[1].click();          // hibrido
+    el("gPraca").querySelectorAll(".opt")[0].click();        // capital
+    el("material").value = 18;
+    el("hoje").value = 120;
+    el("hora").value = 40;
+    A.tempo = 1.5; el("tVal").textContent = tTxt(A.tempo);
+    el("go2").click();
+  });
+  el("back2").addEventListener("click", function () { step(1); });
+  el("back3").addEventListener("click", function () { step(2); });
+  el("rAgain").addEventListener("click", function () { step(1); });
+
+  el("go2").addEventListener("click", function () {
+    A.material = num("material", 15);
+    A.hora = num("hora", 40);
+    A.hoje = num("hoje", 0);
+    render();
+    step(3);
+  });
+  el("cRecalc").addEventListener("click", function () {
+    A.mercadoCustom = num("cMercado", 0);
+    render();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+
+  /* ================= textos pra cliente ================= */
+  function scripts(c) {
+    var preco = brl(c.recomendado), t = tFala(c.tempo);
+    var caro = {
+      fioafio: "Eu entendo, e obrigada por falar comigo com sinceridade.\n\nEsse valor é por " + t + " comigo aplicando fio por fio, um em cada cílio seu. Não é um procedimento de 20 minutos — é esse tempo que faz o resultado parecer que nasceu com você.\n\nEle te devolve os minutos de maquiagem de toda manhã, por umas três semanas.\n\nSe agora não couber, me fala que eu te mostro uma opção mais leve. O que eu não faço é entregar menos cuidado pelo mesmo nome.",
+      hibrido: "Eu entendo, e obrigada por me falar.\n\nO híbrido é duas técnicas na mesma aplicação: fio a fio na base pra ficar natural e leques onde falta preenchimento. É por isso que ele resolve o olhar de quem tem falha e não quer volume pesado.\n\nSão " + t + " de trabalho, e " + preco + " é pelo resultado — não pelo material.\n\nSe quiser um degrau abaixo, o fio a fio puro sai mais em conta. O efeito é outro, mas o cuidado é o mesmo.",
+      brasileiro: "Eu entendo, e fico feliz que você tenha perguntado.\n\nO volume brasileiro é feito com fio em Y, que já abre em duas pontas — eu aplico um em cada cílio seu, um por um. Dá o dobro de preenchimento com quase o mesmo peso, e é por isso que ele fecha o olhar sem forçar o seu fio natural.\n\nSão " + t + " pra fazer cílio por cílio, sem pular nenhum. " + preco + " é pelo resultado que fica de pé até a próxima manutenção.\n\nSe hoje não couber, eu tenho uma opção mais leve pra gente começar.",
+      russo: "Eu entendo, e prefiro te explicar a baixar o preço.\n\nO volume russo é a técnica que menos profissional domina de verdade — e a que mais estraga cílio quando é malfeita. " + preco + " é pelo domínio de montar leque de 3 a 6 fios na pinça, na hora, com o peso certo pro seu fio aguentar.\n\nCílio danificado leva de 2 a 4 meses pra voltar. É o tipo de economia que sai cara.\n\nSe quiser efeito parecido com investimento menor, te mostro o brasileiro.",
+      mega: "Eu entendo, e obrigada pela sinceridade.\n\nO mega volume é o maior trabalho que eu faço: " + t + " de cadeira, leques de 10 a 16 fios ultrafinos montados um a um na pinça. É o efeito mais marcante que existe — e o que mais exige cuidado pra não sobrecarregar o seu cílio natural.\n\n" + preco + " é por isso.\n\nSe você quer o impacto com um investimento menor, o brasileiro é o caminho."
+    };
+    return {
+      caro: caro[tecKey] || caro.brasileiro,
+      concorrente: "Eu sei que tem lugar cobrando menos, e eu não vou falar mal de ninguém.\n\nO que está no meu preço é isto: material que eu escolho e testo, o tempo que a sua aplicação precisa — eu não acelero pra encaixar mais gente no dia — e o cuidado de não danificar o seu cílio natural.\n\nSe quiser comparar, compara o resultado 15 dias depois. É ali que a diferença aparece.\n\nVou ficar feliz de te atender quando fizer sentido pra você. 💛",
+      aumento: "Oi, [nome]! Tudo bem?\n\nEstou avisando com antecedência: a partir de [data], o " + tecNome + " passa a ser " + preco + ".\n\nFaz tempo que eu não reajusto e, nesse período, material e formação subiram bastante — segurei o quanto deu. Continua tudo igual: o mesmo cuidado, o mesmo tempo reservado só pra você.\n\nSe quiser, dá pra garantir o valor atual agendando ainda este mês.\n\nObrigada por confiar em mim esse tempo todo. 💛",
+      desconto: "Eu entendo, de verdade.\n\nEu não trabalho com desconto — não seria justo com quem paga o valor cheio, e eu prefiro ser previsível com você.\n\nO que eu posso fazer é te oferecer o que cabe melhor agora: uma técnica mais leve, ou a manutenção mais espaçada.\n\nE se preferir esperar pra fazer o completo, seu horário fica guardado. Sem pressa. 💛"
+    };
+  }
+
+  var cur = null;
+  var tabs = el("rTabs").querySelectorAll(".tab");
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener("click", function () {
+      for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove("on");
+      this.classList.add("on");
+      if (cur) el("rSpeech").textContent = cur[this.getAttribute("data-s")];
+      el("rTeaser").hidden = this.getAttribute("data-s") !== "aumento";
+      el("rCopied").classList.remove("on");
+    });
+  }
+  el("rCopy").addEventListener("click", function () {
+    var txt = el("rSpeech").textContent;
+    function ok() { el("rCopied").classList.add("on"); setTimeout(function () { el("rCopied").classList.remove("on"); }, 2200); }
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fb); }
+    else { fb(); }
+  });
+
+  /* ================= veredito e régua ================= */
+  function verdict(c, hoje) {
+    var v = el("rVerdict");
+    var alvo = r5(c.recomendado);   // o mesmo numero que a tela mostra em cima
+    if (c.conflito) {
+      v.className = "verdict alert";
+      v.innerHTML = "<h3>Esse valor por hora não cabe na sua cidade</h3><p>Cobrando <strong>" + brl(c.hora) +
+        "</strong> por hora com " + Math.round(c.margem * 100) + "% de lucro, esse serviço teria que sair por <strong>" +
+        brl(c.piso) + "</strong> — e o máximo que a sua cidade paga é <strong>" + brl(r5(c.mercadoMax)) +
+        "</strong>.<span class='big'>" + brl(r5(c.mercadoMax)) + "</span>é o teto realista. Pra chegar no que você quer ganhar por hora, o caminho não é a tabela: é aplicar mais rápido, gastar menos material ou mudar de público.</p>";
+      return;
+    }
+    if (hoje > 0 && hoje < c.piso) {
+      v.className = "verdict alert";
+      v.innerHTML = "<h3>Nesse preço você trabalha quase de graça</h3><p>Você cobra <strong>" + brl(hoje) +
+        "</strong>. Só o material e a sua hora já dão <strong>" + brl(c.piso) +
+        "</strong>.<span class='big'>" + brl((alvo - hoje) * A.atendimentos) +
+        "</span>é o que fica pra trás por mês, nas " + A.atendimentos + " clientes que você atende. Sem atender ninguém a mais.</p>";
+      return;
+    }
+    if (hoje > 0 && hoje < alvo) {
+      v.className = "verdict gain";
+      v.innerHTML = "<h3>Cabe subir " + Math.round((alvo - hoje) / hoje * 100) + "%</h3><p>Você cobra <strong>" +
+        brl(hoje) + "</strong> e a sua cidade paga <strong>" + brl(alvo) + "</strong> nesse serviço." +
+        "<span class='big'>" + brl((alvo - hoje) * A.atendimentos) +
+        "</span>a mais por mês, nas " + A.atendimentos + " clientes que você já atende.</p>";
+      return;
+    }
+    if (hoje > 0 && hoje >= c.mercadoMax) {
+      v.className = "verdict ok";
+      v.innerHTML = "<h3>Você já está no topo da sua cidade</h3><p>Cobrando <strong>" + brl(hoje) +
+        "</strong> você está acima da maioria por aí, e a sua conta fecha. Daqui pra frente o preço sobe por <strong>prova</strong>, não por tabela: portfólio, fila de espera, o cuidado que só quem senta na sua maca conhece.</p>";
+      return;
+    }
+    if (hoje > 0) {
+      v.className = "verdict ok";
+      v.innerHTML = "<h3>Seu preço está de pé</h3><p>Cobrando <strong>" + brl(hoje) +
+        "</strong> você cobre o seu mínimo e está dentro do que a sua cidade paga. O próximo degrau é <strong>" +
+        brl(r5(c.mercadoMax)) + "</strong> — e ele se conquista com prova, não com tabela.</p>";
+      return;
+    }
+    v.className = "verdict ok";
+    v.innerHTML = "<h3>Abaixo de " + brl(c.piso) + " não compensa</h3><p>Esse é o mínimo pra cobrir o material, a sua hora e o lucro que você pediu. O teto da sua cidade é <strong>" +
+      brl(r5(c.mercadoMax)) + "</strong> — é entre os dois que você tem espaço.</p>";
+  }
+
+  // Projecao do mes. Faturamento = preco x atendimentos.
+  // "Fica com voce" desconta o que sai do bolso por cliente: material e a taxa da maquininha.
+  // A hora dela nao entra como despesa aqui - e o trabalho dela, nao conta a pagar.
+  function projecao(c, hoje) {
+    var N = A.atendimentos, novo = r5(c.recomendado);
+    var fatNovo = novo * N, ficaNovo = (novo * (1 - TAXA) - c.material) * N;
+
+    el("projNovo").textContent = brl(fatNovo);
+    el("projNovoSub").textContent = brl(ficaNovo) + " ficam com você";
+    el("projBase").textContent = N + " no mês  ·  " + brl(novo) + " cada";
+    el("projBaseK").textContent = A.porSemana + " clientes por semana";
+
+    if (hoje > 0) {
+      var fatHoje = hoje * N, ficaHoje = (hoje * (1 - TAXA) - c.material) * N;
+      el("projHojeCol").hidden = false;
+      el("projHojeCol").parentNode.className = "projgrid";
+      el("projHoje").textContent = brl(fatHoje);
+      el("projHojeSub").textContent = brl(ficaHoje) + " ficam com você";
+      el("projTitle").textContent = "O seu mês, antes e depois";
+
+      var dif = fatNovo - fatHoje;
+      if (dif > 0) {
+        var podePerder = Math.floor(N - N * hoje / novo);
+        el("projDelta").hidden = false;
+        el("projDelta").innerHTML = "<b>" + brl(dif) + " a mais por mês</b><br>com as mesmas clientes que você já atende.";
+        el("projNota").textContent = podePerder >= 1
+          ? "Essa conta vale se elas continuarem vindo. E mesmo que não continuem: você pode perder até " +
+            podePerder + " das " + N + " clientes do mês e ainda assim fechar igual ao que fecha hoje."
+          : "Essa conta vale se as suas clientes continuarem vindo com o preço novo.";
+      } else {
+        el("projDelta").hidden = true;
+        el("projNota").textContent = "Você já cobra acima do que a conta pede — esse mês já está de pé.";
+      }
+    } else {
+      el("projHojeCol").hidden = true;
+      el("projHojeCol").parentNode.className = "projgrid solo";
+      el("projDelta").hidden = true;
+      el("projTitle").textContent = "Como fica o seu mês";
+      el("projNota").textContent = "Como você não disse quanto cobra hoje, dá pra ver só o cenário novo. Volta e preenche esse campo pra comparar.";
+    }
+  }
+
+  function ruler(c, hoje) {
+    var lo = Math.min(c.piso, c.mercadoMin, hoje > 0 ? hoje : Infinity) * .88;
+    var hi = Math.max(c.mercadoMax, c.recomendado, hoje) * 1.08;
+    if (!isFinite(lo) || lo <= 0) lo = 0;
+    var span = hi - lo || 1;
+    function pos(v) { return Math.max(0, Math.min(100, (v - lo) / span * 100)); }
+    var pF = pos(Math.max(c.piso, c.mercadoMin));
+    el("rBelow").style.width = pF + "%";
+    el("rBand").style.left = pF + "%";
+    el("rBand").style.width = Math.max(0, pos(c.mercadoMax) - pF) + "%";
+    el("rPin").style.left = pos(c.recomendado) + "%";
+    if (hoje > 0) { el("rPinToday").hidden = false; el("rPinToday").style.left = pos(hoje) + "%"; }
+    else { el("rPinToday").hidden = true; }
+    el("rLow").textContent = brl(lo);
+    el("rHigh").textContent = brl(hi);
+    el("rulerFoot").textContent = hoje > 0
+      ? "A marca dourada é o que você cobra hoje. A escura é onde dá pra chegar. A parte riscada é prejuízo."
+      : "A faixa colorida é o que a sua cidade paga nesse serviço. A parte riscada é prejuízo.";
+  }
+
+  /* ================= render ================= */
+  function render() {
+    var c = compute(), hoje = A.hoje || 0;
+    var ideal = r5(c.recomendado);
+
+    el("rCtx").textContent = tecNome.charAt(0).toUpperCase() + tecNome.slice(1) +
+      (pracaNome ? " · " + pracaNome : "") + (c.custom ? " · com o seu valor" : "");
+    el("rLead").textContent = c.conflito ? "O máximo que a sua cidade paga" : "Seu preço ideal";
+    el("rPrice").textContent = ideal.toLocaleString("pt-BR");
+    el("rRange").textContent = "dá pra cobrar de " + brl(r5(c.recomendado * .95)) +
+      " a " + brl(r5(c.recomendado * 1.08)) + " sem susto";
+
+    var b = el("rBadge");
+    if (c.conflito) {
+      b.className = "badge alert";
+      b.textContent = "▲ é o máximo que a sua cidade paga — o seu mínimo não cabe aqui";
+    } else {
+      b.className = "badge";
+      b.textContent = "▲ " + brl(ideal - c.piso) + " acima do seu mínimo, por atendimento";
+    }
+
+    // a pergunta que a tela nunca respondia: por que o preço fica acima do meio da cidade?
+    if (c.conflito) {
+      el("rTrioFoot").innerHTML = "A sua cidade paga entre <b>" + brl(c.mercadoMin) + "</b> e <b>" +
+        brl(r5(c.mercadoMax)) + "</b> nesse serviço. O seu mínimo dá <b>" + brl(c.piso) +
+        "</b> — acima do que a praça comporta. Por isso o seu preço para no teto.";
+    } else if (ideal > c.mediana) {
+      el("rTrioFoot").innerHTML = "A sua cidade paga entre <b>" + brl(c.mercadoMin) + "</b> e <b>" +
+        brl(r5(c.mercadoMax)) + "</b> nesse serviço. <b>" + brl(c.mediana) +
+        "</b> é o meio — é onde está a maioria. O seu preço fica acima do meio porque a sua conta fecha lá em cima, e a sua cidade paga.";
+    } else {
+      el("rTrioFoot").innerHTML = "A sua cidade paga entre <b>" + brl(c.mercadoMin) + "</b> e <b>" +
+        brl(r5(c.mercadoMax)) + "</b> nesse serviço. <b>" + brl(c.mediana) +
+        "</b> é o meio. O seu preço fica um pouco abaixo porque é o que a sua conta pede hoje — dá pra subir conforme você ganhar prova.";
+    }
+
+    el("tMin").textContent = brl(c.piso);
+    el("tMin").parentNode.className = c.conflito ? "min stuck" : "min";
+    el("tMkt").textContent = brl(c.mediana);
+    el("tIdeal").textContent = brl(ideal);
+
+    verdict(c, hoje);
+    ruler(c, hoje);
+    projecao(c, hoje);
+
+    el("rM15").textContent = brl(r5(c.manut.d15));
+    el("rM21").textContent = brl(r5(c.manut.d21));
+    el("rM22").textContent = brl(r5(c.manut.d22));
+    el("rRem").textContent = brl(r5(c.remocao));
+    el("rServFoot").innerHTML = c.manutNoTeto
+      ? "<strong>Olha só:</strong> com esse valor por hora, a manutenção sairia quase o preço da aplicação inteira. Quando chega nesse ponto, cobra reaplicação mesmo."
+      : "Cliente que volta com 25 dias dá quase o trabalho de uma aplicação nova — por isso o valor sobe conforme o tempo passa. Preço único pra qualquer prazo é trabalhar de graça pra quem enrola. A remoção é estimativa: é o único valor que não achamos publicado.";
+
+    el("sPiso").textContent = brl(c.piso);
+    el("sMed").textContent = brl(c.mediana) + (c.custom ? " (seu)" : "");
+    el("sFaixa").textContent = brl(c.mercadoMin) + " – " + brl(c.mercadoMax);
+    el("sLucro").textContent = brl(c.sobra);
+
+    cur = scripts(c);
+    var sel = el("rTabs").querySelector(".tab.on");
+    var aba = sel ? sel.getAttribute("data-s") : "caro";
+    el("rSpeech").textContent = cur[aba];
+    el("rTeaser").hidden = aba !== "aumento";
+  }
+})();
+</script>
+
+</body>
+</html>
