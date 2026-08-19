@@ -1,12 +1,15 @@
-<title>Lash Premium</title>
-
-<!--
-  ================================================================
-  ANTES DE ANUNCIAR: troque o link do checkout na constante
-  CHECKOUT, no <script> no fim do arquivo. Enquanto estiver vazia,
-  os botoes rolam a pagina ate a secao de preco em vez de comprar.
-  ================================================================
--->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora Lash Premium — descubra quanto cobrar pelos seus atendimentos</title>
+<meta name="description" content="Calcule quanto você precisa cobrar pelos seus atendimentos considerando seus custos, seu tempo e uma referência de preços do mercado. R$47, acesso vitalício, 7 dias de garantia.">
+<link rel="icon" href="lash-premium-logo-240.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora Lash Premium">
+<meta property="og:description" content="Descubra em poucos minutos quanto você precisa cobrar pelos seus atendimentos.">
+<meta property="og:image" content="lash-premium-logo-240.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,273 +18,610 @@
 <style>
   :root {
     --cream:#FBF8F3; --card:#FFFFFF; --card-2:#FDFCFA;
-    --wine:#4E1338; --wine-2:#6B1B45; --magenta:#A32359;
+    --wine:#4E1338; --wine-2:#6B1B45; --magenta:#A32359; --magenta-2:#B8306A;
     --gold:#D69A2C; --gold-ink:#9A6B12; --butter:#FCF4D8; --butter-2:#FAEFC6;
-    --pink-50:#FBEEF3; --pink-100:#F3D9E4;
+    --pink-50:#FBEEF3; --pink-100:#F3D9E4; --pink-200:#E9BFD2;
     --ink:#3A3238; --ink-2:#5C525A; --muted:#8E838A;
     --line:#EDE6DE; --line-2:#DED4CA;
     --shadow:0 10px 34px rgba(78,19,56,.07), 0 2px 6px rgba(78,19,56,.04);
-    --serif:'Playfair Display', Georgia, serif;
+    --shadow-lg:0 18px 50px rgba(78,19,56,.12), 0 4px 12px rgba(78,19,56,.06);
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
     --sans:'Poppins', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
+
   * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
   body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans);
-    font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:660px; margin:0 auto; padding:0 20px; }
-  section { padding:44px 0; }
+    font-size:16.5px; font-weight:400; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:84px; overflow-x:hidden; }
+
+  .wrap { max-width:640px; margin:0 auto; padding:0 20px; }
+  section { padding:46px 0; }
+  section.tight { padding:34px 0; }
+
   h1,h2,h3 { font-family:var(--serif); color:var(--wine); letter-spacing:-.015em; text-wrap:balance; }
-  h1 { font-size:clamp(29px,7vw,44px); line-height:1.12; font-weight:700; margin:0 0 16px; }
-  h2 { font-size:clamp(23px,5.2vw,31px); line-height:1.2; font-weight:700; margin:0 0 14px; }
-  h3 { font-size:19px; line-height:1.3; font-weight:700; margin:0 0 6px; }
+  h1 { font-size:clamp(28px,7.2vw,42px); line-height:1.14; font-weight:700; margin:0 0 18px; }
+  h2 { font-size:clamp(23px,5.4vw,32px); line-height:1.22; font-weight:700; margin:0 0 16px; }
+  h3 { font-size:18.5px; line-height:1.35; font-weight:700; margin:0 0 5px; }
   p { margin:0 0 15px; }
   p:last-child { margin-bottom:0; }
-  strong { font-weight:600; color:var(--wine-2); }
-  .kicker { font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--magenta);
-    font-weight:600; margin:0 0 10px; }
+  strong, b { font-weight:600; color:var(--wine-2); }
+  em { font-style:normal; color:var(--magenta); font-weight:500; }
+
+  .kicker { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--magenta);
+    font-weight:600; margin:0 0 11px; }
+  .center { text-align:center; }
+  .lede { font-size:17.5px; color:var(--ink-2); }
+
+  /* ---------- ornamento ---------- */
+  .orn { display:flex; align-items:center; justify-content:center; gap:12px; padding:6px 0; }
+  .orn i { display:block; width:54px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--pink-200)); }
+  .orn i:last-child { background:linear-gradient(90deg, var(--pink-200), transparent); }
+  .orn span { width:7px; height:7px; transform:rotate(45deg); background:var(--gold); border-radius:1px; }
 
   /* ---------- topo ---------- */
-  header { text-align:center; padding:34px 0 8px; }
-  header img { width:64px; height:64px; margin:0 auto 18px; border-radius:15px; }
-  .lede { font-size:17.5px; color:var(--ink-2); margin:0 auto 26px; max-width:33em; }
-  .cta { display:inline-block; text-decoration:none; border:none; border-radius:99px;
-    padding:17px 34px; background:linear-gradient(105deg, var(--wine) 0%, var(--magenta) 100%);
-    color:#fff; font-family:inherit; font-size:16.5px; font-weight:600; cursor:pointer;
-    box-shadow:0 8px 22px rgba(120,30,80,.22); transition:filter .16s; }
-  .cta:hover { filter:brightness(1.08); }
-  .cta-sub { font-size:13px; color:var(--muted); margin:12px 0 0; }
-  .center { text-align:center; }
+  header { text-align:center; padding:32px 0 6px; position:relative; }
+  header::before { content:""; position:absolute; top:-140px; left:50%; transform:translateX(-50%);
+    width:520px; height:340px; border-radius:50%; pointer-events:none; z-index:-1;
+    background:radial-gradient(closest-side, rgba(243,217,228,.55), transparent); }
+  header img { width:66px; height:66px; border-radius:16px; margin:0 0 20px; box-shadow:var(--shadow); }
+  header .lede { margin:0 auto 8px; max-width:31em; }
+
+  /* ---------- botão ---------- */
+  .cta { display:inline-block; width:100%; max-width:420px; text-align:center; text-decoration:none;
+    border:none; border-radius:99px; padding:18px 26px; cursor:pointer;
+    background:linear-gradient(105deg, var(--wine) 0%, var(--magenta) 100%); color:#fff;
+    font-family:inherit; font-size:16px; font-weight:600; letter-spacing:.01em; line-height:1.35;
+    box-shadow:0 10px 26px rgba(120,30,80,.24); transition:filter .16s, transform .16s; }
+  .cta:hover { filter:brightness(1.08); transform:translateY(-1px); }
+  .cta:active { transform:translateY(0); }
+  .cta-sub { font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.6; }
+  .cta-block { margin-top:26px; }
 
   /* ---------- blocos ---------- */
   .card { background:var(--card); border:1px solid var(--line); border-radius:22px;
-    padding:26px 24px; box-shadow:var(--shadow); }
-  .card + .card { margin-top:14px; }
+    padding:26px 22px; box-shadow:var(--shadow); }
   .quiet { background:var(--card-2); border:1px solid var(--line); border-radius:18px; padding:20px 22px; }
+  .soft { background:var(--pink-50); border:1px solid var(--pink-100); border-radius:18px; padding:20px 22px; }
 
-  .steps { display:grid; gap:14px; }
-  .step { display:flex; gap:15px; align-items:flex-start; }
-  .step .n { flex:none; width:34px; height:34px; border-radius:99px; background:var(--wine); color:#fff;
-    font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; }
-  .step p { font-size:15.5px; color:var(--ink-2); margin:2px 0 0; }
+  /* ---------- lista de custos ---------- */
+  .costs { list-style:none; margin:0 0 22px; padding:0; }
+  .costs li { position:relative; padding:0 0 0 24px; margin-bottom:9px; color:var(--ink-2); }
+  .costs li::before { content:""; position:absolute; left:2px; top:11px; width:7px; height:7px;
+    border-radius:50%; background:var(--pink-200); }
 
-  .list { list-style:none; padding:0; margin:0; display:grid; gap:13px; }
-  .list li { position:relative; padding-left:27px; font-size:15.5px; color:var(--ink-2); }
-  .list li::before { content:"✓"; position:absolute; left:0; top:0; color:var(--magenta); font-weight:600; }
-  .list li b { color:var(--wine); font-weight:600; }
+  /* ---------- falas ---------- */
+  .says { display:grid; gap:10px; margin:20px 0 0; }
+  .say { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--pink-200);
+    border-radius:14px; padding:14px 17px; font-size:15.5px; color:var(--ink-2); font-style:italic; }
 
-  .pull { font-family:var(--serif); font-size:clamp(21px,5vw,27px); line-height:1.34; color:var(--wine);
-    font-weight:600; border-left:3px solid var(--gold); padding-left:20px; margin:0; }
+  /* ---------- destaque ---------- */
+  .punch { background:linear-gradient(135deg, var(--wine) 0%, var(--wine-2) 55%, var(--magenta) 100%);
+    color:#fff; border-radius:22px; padding:30px 26px; box-shadow:var(--shadow-lg); }
+  .punch h2, .punch h3 { color:#fff; margin-bottom:12px; }
+  .punch p { color:rgba(255,255,255,.88); }
+  .punch strong { color:#fff; }
 
-  /* ---------- oferta ---------- */
-  .price-card { background:var(--wine); border-radius:24px; padding:34px 26px 30px; text-align:center;
-    box-shadow:0 14px 40px rgba(78,19,56,.24); }
-  .price-card .kicker { color:#E7B96A; }
-  .price-card h2 { color:#fff; margin-bottom:20px; }
-  .price-old { color:#C9A3B8; font-size:15px; text-decoration:line-through; margin:0; }
-  .price-now { font-family:var(--serif); font-size:clamp(46px,13vw,62px); font-weight:700; color:#fff;
-    line-height:1; margin:4px 0 2px; }
-  .price-note { color:#E4CEDA; font-size:14px; margin:0 0 22px; }
-  .price-card .cta { background:var(--butter); color:var(--wine); box-shadow:none; width:100%; max-width:340px; }
-  .price-card .cta:hover { filter:brightness(1.04); }
-  .price-card .incl { text-align:left; max-width:390px; margin:0 auto 24px; display:grid; gap:11px; }
-  .price-card .incl div { display:flex; gap:11px; font-size:14.5px; color:#EEDFE7; align-items:flex-start; }
-  .price-card .incl span { color:#E7B96A; }
-  .guarantee { border:1.5px dashed var(--gold); background:var(--butter); border-radius:18px;
-    padding:20px 22px; margin-top:14px; }
-  .guarantee h3 { color:var(--gold-ink); }
-  .guarantee p { font-size:14.5px; color:var(--ink-2); margin:0; }
+  /* ---------- itens numerados ---------- */
+  .nums { display:grid; gap:16px; margin-top:22px; }
+  .num { display:flex; gap:15px; align-items:flex-start; }
+  .num .n { flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    font-family:var(--serif); font-size:17px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg, var(--wine), var(--magenta));
+    box-shadow:0 4px 12px rgba(120,30,80,.22); }
+  .num p { margin:3px 0 0; font-size:15.5px; color:var(--ink-2); }
+
+  /* ---------- passos ---------- */
+  .steps { display:grid; gap:12px; margin-top:22px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px;
+    box-shadow:0 3px 12px rgba(78,19,56,.04); }
+  .step .t { font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-ink);
+    font-weight:600; margin:0 0 6px; }
+  .step p { margin:0; font-size:15.5px; color:var(--ink); font-weight:500; }
+
+  /* ---------- mockup ---------- */
+  .mock { max-width:320px; margin:26px auto 0; background:var(--card); border:1px solid var(--line);
+    border-radius:26px; padding:24px 20px 18px; box-shadow:var(--shadow-lg); }
+  .mock .lead { text-align:center; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--magenta); font-weight:600; margin:0 0 6px; }
+  .mock .price { display:flex; align-items:baseline; justify-content:center; gap:10px; margin:0; }
+  .mock .price .rs { font-family:var(--serif); font-size:22px; font-weight:600; color:var(--wine); }
+  .mock .price .n { font-family:var(--serif); font-size:54px; font-weight:700; color:var(--wine);
+    letter-spacing:-.02em; line-height:1; }
+  .mock .range { text-align:center; font-size:12px; color:var(--muted); margin:8px 0 0; }
+  .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:18px; }
+  .trio div { border-radius:13px; padding:12px 6px; text-align:center; }
+  .trio .t { font-size:9px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; margin-bottom:3px; }
+  .trio .v { font-size:14px; font-weight:600; white-space:nowrap; }
+  .trio .min { background:var(--pink-50); color:var(--magenta); }
+  .trio .min .t { color:#C08AA4; }
+  .trio .mkt { background:var(--pink-100); color:var(--wine-2); }
+  .trio .mkt .t { color:#A8748E; }
+  .trio .ideal { background:var(--wine); color:#fff; }
+  .trio .ideal .t { color:#D9B7C9; }
+  .mock .cap { font-size:11px; color:var(--muted); text-align:center; margin:14px 0 0; line-height:1.5; }
+
+  /* ---------- bônus ---------- */
+  .gift { background:var(--butter); border:1.5px dashed var(--gold); border-radius:22px;
+    padding:26px 22px; }
+  .gift .tag { display:inline-block; background:var(--gold); color:#fff; font-size:10.5px;
+    letter-spacing:.16em; text-transform:uppercase; font-weight:600; padding:6px 14px;
+    border-radius:99px; margin-bottom:14px; }
+  .gift h2 { color:var(--gold-ink); margin-bottom:10px; font-size:clamp(21px,5vw,27px); }
+  .gift p { color:#6E5320; }
+  .gift p strong { color:var(--gold-ink); }
+  .cases { display:grid; gap:9px; margin-top:20px; }
+  .case { background:rgba(255,255,255,.72); border:1px solid var(--butter-2); border-radius:14px;
+    padding:13px 16px; }
+  .case b { display:block; color:var(--gold-ink); font-size:15px; margin-bottom:2px; }
+  .case span { font-size:13.5px; color:#6E5320; line-height:1.5; }
+
+  /* ---------- checklist ---------- */
+  .checks { list-style:none; margin:16px 0 0; padding:0; }
+  .checks li { position:relative; padding:0 0 0 30px; margin-bottom:10px; font-size:15.5px; color:var(--ink); }
+  .checks li::before { content:""; position:absolute; left:0; top:7px; width:19px; height:19px;
+    border-radius:50%; background:var(--pink-50); border:1px solid var(--pink-100); }
+  .checks li::after { content:""; position:absolute; left:6.5px; top:11px; width:6px; height:10px;
+    border:solid var(--magenta); border-width:0 1.8px 1.8px 0; transform:rotate(42deg); }
 
   /* ---------- perguntas ---------- */
-  details { background:var(--card); border:1px solid var(--line); border-radius:16px; margin-top:10px; overflow:hidden; }
-  details > summary { list-style:none; cursor:pointer; padding:17px 20px; font-size:15.5px; font-weight:500;
-    color:var(--wine); display:flex; justify-content:space-between; gap:14px; align-items:center; }
-  details > summary::-webkit-details-marker { display:none; }
-  details > summary::after { content:"+"; color:var(--magenta); font-size:19px; }
-  details[open] > summary::after { content:"–"; }
-  details .inner { padding:0 20px 18px; font-size:15px; color:var(--ink-2); }
+  .asks { display:grid; gap:8px; margin-top:22px; }
+  .ask { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:2px 20px;
+    box-shadow:0 2px 8px rgba(78,19,56,.03); }
+  .ask summary { list-style:none; cursor:pointer; padding:16px 26px 16px 0; position:relative;
+    font-size:15.5px; font-weight:500; color:var(--wine); }
+  .ask summary::-webkit-details-marker { display:none; }
+  .ask summary::after { content:"+"; position:absolute; right:0; top:14px; font-size:21px;
+    font-weight:300; color:var(--magenta); transition:transform .2s; }
+  .ask[open] summary::after { transform:rotate(45deg); }
+  .ask .a { padding:0 0 18px; font-size:15px; color:var(--ink-2); line-height:1.62; }
 
-  footer { padding:34px 0 46px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.6; }
-  hr { border:none; border-top:1px solid var(--line); margin:0; }
-  :focus-visible { outline:2.5px solid var(--magenta); outline-offset:3px; border-radius:8px; }
+  /* ---------- garantia ---------- */
+  .seal { display:flex; gap:18px; align-items:center; background:var(--card); border:1px solid var(--line);
+    border-radius:22px; padding:22px; box-shadow:var(--shadow); }
+  .seal .badge { flex:none; width:88px; height:88px; border-radius:50%; display:grid; place-items:center;
+    text-align:center; line-height:1.15; color:var(--gold-ink); background:var(--butter);
+    border:2px dashed var(--gold); }
+  .seal .badge b { display:block; font-family:var(--serif); font-size:27px; color:var(--gold-ink); }
+  .seal .badge span { font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  .seal h3 { margin-bottom:4px; }
+  .seal p { font-size:14.5px; color:var(--ink-2); margin:0; }
+
+  /* ---------- oferta ---------- */
+  .offer { background:var(--card); border:1px solid var(--pink-100); border-radius:26px;
+    padding:32px 24px; box-shadow:var(--shadow-lg); text-align:center; position:relative; overflow:hidden; }
+  .offer::before { content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg, var(--wine), var(--magenta), var(--gold)); }
+  .offer .name { font-family:var(--serif); font-size:22px; font-weight:700; color:var(--wine); margin:0 0 4px; }
+  .offer .from { font-size:14px; color:var(--muted); margin:0 0 2px; }
+  .offer .old { font-size:17px; color:var(--muted); text-decoration:line-through; margin:0 0 6px; }
+  .offer .now { display:flex; align-items:baseline; justify-content:center; gap:9px; margin:0; }
+  .offer .now .rs { font-family:var(--serif); font-size:26px; font-weight:600; color:var(--wine); }
+  .offer .now .n { font-family:var(--serif); font-size:clamp(52px,15vw,70px); font-weight:700;
+    color:var(--wine); line-height:1; letter-spacing:-.02em; }
+  .offer .inst { font-size:15px; color:var(--wine-2); font-weight:500; margin:10px 0 0; }
+  .offer .pay { font-size:13.5px; color:var(--muted); margin:6px 0 0; }
+  .offer .cta { margin-top:22px; }
+  .offer .fine { font-size:12.5px; color:var(--muted); margin:14px 0 0; }
+  .incl { text-align:left; border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }
+  .incl .h { font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--magenta);
+    font-weight:600; margin:0 0 12px; }
+  .incl .row { display:flex; justify-content:space-between; gap:14px; font-size:15px; margin-bottom:9px; }
+  .incl .row span:last-child { color:var(--muted); white-space:nowrap; }
+  .incl .row.tot { border-top:1px solid var(--line); margin-top:12px; padding-top:12px;
+    font-weight:600; color:var(--wine); }
+  .incl .row.tot span:last-child { color:var(--wine); }
+
+  /* ---------- barra fixa ---------- */
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(251,248,243,.94); -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
+    border-top:1px solid var(--line-2); display:flex; align-items:center; gap:13px;
+    transform:translateY(115%); transition:transform .28s ease; }
+  .bar.on { transform:translateY(0); }
+  .bar .px { flex:none; line-height:1.2; }
+  .bar .px b { display:block; font-family:var(--serif); font-size:21px; color:var(--wine); font-weight:700; }
+  .bar .px span { font-size:11px; color:var(--muted); }
+  .bar .cta { padding:14px 16px; font-size:14.5px; box-shadow:0 6px 16px rgba(120,30,80,.2); }
+
+  footer { padding:34px 0 46px; text-align:center; font-size:12.5px; color:var(--muted); line-height:1.7; }
+
+  @media (min-width:560px) {
+    .cases { grid-template-columns:1fr 1fr; }
+  }
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
+  <!-- ============ TOPO ============ -->
   <header>
     <img src="lash-premium-logo-240.png" alt="Lash Premium">
-    <p class="kicker">Lash Premium</p>
-    <h1>Você já faz o trabalho de uma lash cara. Só não recebe como uma.</h1>
-    <p class="lede">Descubra em 2 minutos o preço que você deveria estar cobrando — e ganhe mais
-      sem trabalhar uma hora a mais e sem fazer mais um curso.</p>
-    <a class="cta" data-cta href="#oferta">Quero saber quanto cobrar</a>
-    <p class="cta-sub">Acesso imediato no seu e-mail · funciona no celular</p>
+    <p class="kicker">Calculadora Lash Premium</p>
+    <h1>Pare de trabalhar tanto e descobrir no fim do mês que o dinheiro não fecha.</h1>
+    <p class="lede">
+      Você pode estar com a agenda cheia, atendendo todos os dias e mesmo assim cobrando
+      menos do que deveria.
+    </p>
+    <p class="lede">Não é necessariamente falta de clientes.</p>
+    <p class="lede">Pode ser simplesmente <strong>um preço que não foi calculado de verdade</strong>.</p>
+
+    <div class="cta-block">
+      <p style="font-size:17px; color:var(--ink); font-weight:500; max-width:30em; margin:0 auto 22px;">
+        Descubra em poucos minutos quanto você precisa cobrar pelos seus atendimentos
+        considerando <em>seus custos</em>, <em>seu tempo</em> e uma <em>referência de preços do mercado</em>.
+      </p>
+      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
+      <p class="cta-sub">R$47 à vista · Acesso vitalício · 100% online · Garantia de 7 dias</p>
+    </div>
   </header>
 
+  <div class="orn"><i></i><span></span><i></i></div>
+
+  <!-- ============ AGENDA CHEIA ============ -->
   <section>
-    <div class="card">
-      <p class="kicker">O que trava o seu preço</p>
-      <h2>Não é falta de técnica. É não ter em que se apoiar.</h2>
-      <p>Você aprendeu a fazer. Ninguém te ensinou a cobrar. Aí o preço sai de onde dá:
-        o que a menina do bairro cobra, o que você viu num story, o que você acha que a
-        cliente aguenta pagar.</p>
-      <p>E quando ela diz <strong>“tá caro”</strong>, você abaixa. Não porque o trabalho vale menos —
-        mas porque na hora não tem o que responder.</p>
-      <p>O resultado é sempre o mesmo: agenda cheia, mês apertado, e a sensação de estar
-        correndo para ficar no mesmo lugar.</p>
+    <h2>Sua agenda está cheia. Mas o seu bolso acompanha?</h2>
+    <ul class="costs">
+      <li>Você compra materiais.</li>
+      <li>Paga aluguel ou trabalha em casa.</li>
+      <li>Gasta com luz, internet, produtos, equipamentos e outros custos.</li>
+      <li>Passa horas atendendo.</li>
+      <li>E ainda precisa pagar suas próprias contas.</li>
+    </ul>
+    <p>Mas, na hora de definir o preço de um procedimento, muitas lash designers acabam fazendo algo parecido:</p>
+    <div class="says">
+      <div class="say">“Quanto as outras cobram?”</div>
+      <div class="say">“Acho que R$80 está bom.”</div>
+      <div class="say">“Vou cobrar R$100 porque é o que vejo no Instagram.”</div>
+      <div class="say">“Vou fazer uma promoção para não perder a cliente.”</div>
+    </div>
+    <p style="margin-top:22px;">E pronto. O preço está definido.</p>
+    <p>Só existe um problema:</p>
+  </section>
+
+  <section class="tight">
+    <div class="punch">
+      <h3 style="font-size:clamp(20px,4.8vw,25px); line-height:1.28;">
+        O seu negócio não tem os mesmos custos, o mesmo tempo de atendimento e a mesma
+        realidade das outras profissionais.
+      </h3>
+      <p>Copiar o preço de outra lash designer não significa que aquele preço funciona para você.</p>
+      <p>Tabela pronta de internet dá o mesmo preço pra quem atende em São Paulo e pra quem atende
+        em Goiânia. <strong>Isso não paga as suas contas.</strong></p>
+      <p>E cobrar “no olho” pode fazer você trabalhar cada vez mais sem perceber quanto dinheiro
+        está deixando de ganhar.</p>
     </div>
   </section>
 
+  <!-- ============ A SOLUÇÃO ============ -->
   <section>
-    <p class="pull">Toda tabela te diz o mínimo que você precisa cobrar.<br>
-      Nenhuma te diz o máximo que você pode.</p>
-  </section>
+    <h2>Afinal, quanto você deveria cobrar?</h2>
+    <p>É exatamente isso que a <strong>Calculadora Lash Premium</strong> foi criada para ajudar você a descobrir.</p>
+    <p>Em vez de simplesmente escolher um número no achismo, você informa os dados do seu atendimento
+      e recebe uma referência calculada para tomar sua decisão com muito mais segurança.</p>
 
-  <section>
-    <div class="card">
-      <p class="kicker">Como funciona</p>
-      <h2>Seu preço não está só na sua conta. Está entre a sua conta e a sua cidade.</h2>
-      <p>As tabelas que circulam por aí fazem uma conta só: material, tempo, lucro. Isso te dá o
-        <strong>mínimo</strong> para não trabalhar de graça — e para por aí.</p>
-      <p>O problema é que ninguém paga o seu custo. Paga o que vale onde você atende. Uma aplicação
-        em capital do Sudeste e a mesma aplicação numa cidade pequena não valem o mesmo, e tabela
-        nacional trata as duas igual. É por isso que tanta gente recebe preço de São Paulo,
-        anuncia, e a cliente some.</p>
-      <p>A Lash Premium faz as duas contas ao mesmo tempo: <strong>o seu mínimo</strong>, com os
-        seus números reais, e <strong>o teto da sua praça</strong>, com preços que profissionais
-        publicaram em 12 cidades. O seu preço mora entre os dois — e é ali que ela te coloca.</p>
+    <p class="kicker" style="margin-top:28px;">A calculadora considera</p>
+    <div class="nums">
+      <div class="num">
+        <div class="n">1</div>
+        <div>
+          <h3>Seu custo de materiais</h3>
+          <p>Quanto você realmente gasta para realizar aquele procedimento.</p>
+        </div>
+      </div>
+      <div class="num">
+        <div class="n">2</div>
+        <div>
+          <h3>O tempo do seu atendimento</h3>
+          <p>Porque suas horas de trabalho também têm valor.</p>
+        </div>
+      </div>
+      <div class="num">
+        <div class="n">3</div>
+        <div>
+          <h3>Sua estrutura de atendimento</h3>
+          <p>Casa, domicílio ou salão. Sua realidade entra na conta.</p>
+        </div>
+      </div>
+      <div class="num">
+        <div class="n">4</div>
+        <div>
+          <h3>Uma referência de preços de mercado</h3>
+          <p>Para comparar o resultado dos seus custos com uma faixa de preços levantada com
+            profissionais de diferentes regiões do Brasil.</p>
+        </div>
+      </div>
     </div>
   </section>
 
+  <div class="orn"><i></i><span></span><i></i></div>
+
+  <!-- ============ COMO FUNCIONA ============ -->
   <section>
-    <p class="kicker center">Três passos</p>
-    <h2 class="center" style="margin-bottom:24px">Dois minutos, no celular, sem planilha</h2>
+    <h2 class="center">Veja como funciona</h2>
     <div class="steps">
-      <div class="card step"><div class="n">1</div><div>
-        <h3>Você responde o básico</h3>
-        <p>Qual técnica, quanto tempo ocupa da agenda, quanto sai de material e onde você atende.
-          Chute honesto vale — dá pra corrigir e calcular de novo.</p>
-      </div></div>
-      <div class="card step"><div class="n">2</div><div>
-        <h3>Ela cruza a sua conta com a sua cidade</h3>
-        <p>Sai o seu mínimo, o meio da sua praça e o preço que fecha os dois — com a manutenção
-          de 15, 21 e 22+ dias e a remoção já calculadas junto.</p>
-      </div></div>
-      <div class="card step"><div class="n">3</div><div>
-        <h3>Você vê quanto isso muda no seu mês</h3>
-        <p>Quanto entra hoje, quanto entraria com o preço certo, e quantas clientes você poderia
-          perder e ainda assim fechar o mês igual. Sem atender ninguém a mais.</p>
-      </div></div>
+      <div class="step">
+        <p class="t">Passo 1</p>
+        <p>Escolha a técnica e informe quanto tempo ela ocupa da sua agenda.</p>
+      </div>
+      <div class="step">
+        <p class="t">Passo 2</p>
+        <p>Informe seus custos e os dados da sua realidade de atendimento.</p>
+      </div>
+      <div class="step">
+        <p class="t">Passo 3</p>
+        <p>Receba os valores calculados e veja a conta por trás de cada resultado.</p>
+      </div>
+    </div>
+
+    <div class="mock">
+      <p class="lead">Seu preço ideal</p>
+      <p class="price"><span class="rs">R$</span><span class="n">187</span></p>
+      <p class="range">calculado a partir dos seus números</p>
+      <div class="trio">
+        <div class="min"><div class="t">Mínimo</div><div class="v">R$ 142</div></div>
+        <div class="mkt"><div class="t">Mercado</div><div class="v">R$ 165</div></div>
+        <div class="ideal"><div class="t">Ideal</div><div class="v">R$ 187</div></div>
+      </div>
+      <p class="cap">Exemplo de tela. Os valores dependem inteiramente dos dados que você informar.</p>
+    </div>
+
+    <div class="soft" style="margin-top:26px;">
+      <p class="kicker" style="margin-bottom:6px;">E o melhor</p>
+      <p style="font-weight:500; color:var(--wine);">Você consegue conferir de onde os números vieram.</p>
+      <p style="margin-bottom:0;">Nada de simplesmente mostrar um preço e mandar você confiar. A ideia é você
+        entender a conta e saber exatamente quais informações estão influenciando o resultado.</p>
+    </div>
+
+    <div class="center cta-block">
+      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço</a>
     </div>
   </section>
 
-  <section>
+  <!-- ============ OBJEÇÃO: JÁ TENHO TABELA ============ -->
+  <section class="tight">
     <div class="card">
-      <p class="kicker">O que você leva</p>
-      <h2>A ferramenta — e o que dizer depois</h2>
-      <ul class="list">
-        <li><b>O preço certo de cada técnica que você faz</b> — fio a fio, híbrido, volume
-          brasileiro, russo e mega volume, com a régua da sua região.</li>
-        <li><b>Manutenção e remoção calculadas</b> — porque cliente que volta com 25 dias dá quase
-          o trabalho de uma aplicação nova, e preço único aí é trabalhar de graça.</li>
-        <li><b>A projeção do seu mês</b> — o antes e o depois, e a margem de erro que você tem.</li>
-        <li><b>Quatro respostas prontas</b> para “tá caro”, “fulana cobra menos”, pedido de desconto
-          e o aviso de aumento. Nenhuma delas dá desconto.</li>
-        <li><b>Bônus: Kit de Mensagens de Transição</b> — 14 textos prontos para avisar suas clientes
-          do preço novo sem climão: a cliente fiel, a que só faz manutenção, a que reclama, a que
-          pede pra parcelar, a que sumiu, mais stories e lista de transmissão.</li>
+      <h2>“Mas eu já tenho uma tabela de preços…”</h2>
+      <p>Então faça uma comparação.</p>
+      <p>Pegue um dos seus procedimentos mais realizados e coloque na calculadora:</p>
+      <ul class="checks">
+        <li>Quanto você gasta?</li>
+        <li>Quanto tempo você leva?</li>
+        <li>Quanto você cobra hoje?</li>
+      </ul>
+      <p style="margin-top:18px;">Depois compare com o resultado.</p>
+      <p>Talvez você descubra que seu preço está adequado. Ótimo — você passa a cobrar sabendo disso.</p>
+      <p>Ou talvez descubra que está cobrando menos do que sua própria estrutura exige.</p>
+      <p><strong>Melhor descobrir agora do que depois de meses trabalhando no prejuízo.</strong></p>
+    </div>
+  </section>
+
+  <!-- ============ BÔNUS ============ -->
+  <section>
+    <h2>E se eu descobrir que preciso aumentar meus preços?</h2>
+    <p>Essa é justamente a parte que costuma dar mais medo.</p>
+    <p>Porque uma coisa é descobrir que o seu preço precisa mudar.</p>
+    <p>Outra é olhar para uma cliente antiga e dizer:</p>
+    <div class="say" style="margin:16px 0 20px;">“A partir de agora, meu procedimento custa mais.”</div>
+    <p>E é por isso que você também recebe:</p>
+  </section>
+
+  <section class="tight">
+    <div class="gift">
+      <span class="tag">Bônus incluso</span>
+      <h2>Kit de mensagens de transição</h2>
+      <p>Um material com mensagens prontas para ajudar você a comunicar seu reajuste de forma profissional.</p>
+      <p><strong>Você recebe modelos para situações como:</strong></p>
+      <div class="cases">
+        <div class="case"><b>Cliente fiel</b><span>Como comunicar a mudança sem transformar o reajuste em um pedido de desculpas.</span></div>
+        <div class="case"><b>Cliente VIP</b><span>Uma abordagem mais pessoal para quem já está com você há bastante tempo.</span></div>
+        <div class="case"><b>Cliente de manutenção</b><span>Mensagem específica para comunicar a mudança nesse tipo de atendimento.</span></div>
+        <div class="case"><b>Orçamento em aberto</b><span>Como apresentar o novo preço para quem ainda não marcou.</span></div>
+        <div class="case"><b>Aviso em massa</b><span>Textos adaptados para Stories e lista de transmissão.</span></div>
+        <div class="case"><b>“Está caro”</b><span>O que responder quando a cliente questionar o novo valor.</span></div>
+        <div class="case"><b>“Vou pesquisar”</b><span>Como responder sem entrar em uma guerra de preços.</span></div>
+        <div class="case"><b>Pedido de parcelamento</b><span>Como lidar com essa objeção de forma profissional.</span></div>
+      </div>
+      <p style="margin-top:20px;"><strong>Você não precisa descobrir o preço e depois ficar sem saber como
+        comunicar a mudança.</strong></p>
+    </div>
+  </section>
+
+  <!-- ============ O QUE RECEBE ============ -->
+  <section>
+    <h2 class="center">O que você recebe hoje</h2>
+
+    <div class="card" style="margin-top:22px;">
+      <p class="kicker">Produto principal</p>
+      <h3 style="font-size:21px;">Calculadora Lash Premium</h3>
+      <p style="margin-top:8px;">Uma ferramenta online para ajudar você a calcular seus preços com base nos
+        dados reais do seu atendimento.</p>
+      <ul class="checks">
+        <li>Acesso pelo celular ou computador</li>
+        <li>Não precisa instalar aplicativo</li>
+        <li>Acesso vitalício</li>
+        <li>Cálculo baseado nos dados que você informa</li>
+        <li>Valores mínimo, médio e ideal</li>
+        <li>Preço de manutenção e remoção incluído</li>
+        <li>Conta aberta para você conferir os números</li>
+        <li>Referência de preços de mercado</li>
       </ul>
     </div>
-  </section>
 
-  <section id="oferta">
-    <div class="price-card">
-      <p class="kicker">Acesso completo</p>
-      <h2>Lash Premium</h2>
-      <div class="incl">
-        <div><span>✓</span> A calculadora de precificação com régua regional</div>
-        <div><span>✓</span> Manutenção, remoção e projeção do mês</div>
-        <div><span>✓</span> As respostas prontas para a hora do “tá caro”</div>
-        <div><span>✓</span> Bônus: Kit de Mensagens de Transição (14 textos)</div>
-        <div><span>✓</span> Acesso pelo celular, quantas vezes quiser</div>
-      </div>
-      <p class="price-old">de R$ 197</p>
-      <p class="price-now">R$ 47</p>
-      <p class="price-note">pagamento único · acesso imediato no seu e-mail</p>
-      <a class="cta" data-cta href="#oferta">Quero acessar agora</a>
-    </div>
-
-    <div class="guarantee">
-      <h3>7 dias para testar sem risco</h3>
-      <p>Calcule os seus preços, leia as mensagens, use o que quiser. Se não fizer sentido pra você,
-        peça o reembolso dentro de 7 dias e devolvemos tudo — sem precisar explicar nada.</p>
+    <div class="card" style="margin-top:14px;">
+      <p class="kicker" style="color:var(--gold-ink);">Bônus incluso</p>
+      <h3 style="font-size:21px;">Kit de mensagens de transição</h3>
+      <p style="margin-top:8px; margin-bottom:0;">Mensagens prontas para ajudar você a comunicar alterações
+        de preço para diferentes situações e perfis de clientes.</p>
     </div>
   </section>
 
+  <div class="orn"><i></i><span></span><i></i></div>
+
+  <!-- ============ NÃO É SOBRE COBRAR MAIS ============ -->
   <section>
-    <h2 class="center" style="margin-bottom:20px">Perguntas que você deve estar fazendo</h2>
-
-    <details>
-      <summary>E se eu subir o preço e minhas clientes sumirem?</summary>
-      <div class="inner">É o medo certo de se ter — e é por isso que a ferramenta te mostra a conta
-        inteira. Quando o preço sobe, você precisa de menos clientes para fechar o mesmo mês, e ela
-        te diz exatamente quantas você poderia perder e ainda assim ficar igual. Na prática, quase
-        sempre sobra margem. E as mensagens do bônus existem para você avisar de um jeito que não
-        soa como “subiu do nada”.</div>
-    </details>
-
-    <details>
-      <summary>Eu já tenho uma tabela de preços. Serve pra quê?</summary>
-      <div class="inner">Tabela pronta dá um preço só para o Brasil inteiro e não conhece os seus
-        custos. Se ela te dá um número acima do que a sua cidade paga, você anuncia e ninguém marca.
-        Se dá abaixo, você trabalha o mês todo para sobrar pouco. Aqui as duas pontas entram na
-        mesma conta.</div>
-    </details>
-
-    <details>
-      <summary>Eu não sei quanto gasto de material. Consigo usar?</summary>
-      <div class="inner">Consegue. Quase ninguém sabe de cabeça — por isso cada campo tem um valor
-        de referência e você pode chutar honesto e ajustar depois. Também dá para abrir um exemplo
-        já preenchido e ir mudando em cima.</div>
-    </details>
-
-    <details>
-      <summary>Serve para quem está começando agora?</summary>
-      <div class="inner">Serve, e é onde ela mais ajuda: você já começa cobrando um valor que cobre
-        o seu custo e cabe na sua praça, em vez de descobrir isso depois de um ano cobrando barato
-        demais.</div>
-    </details>
-
-    <details>
-      <summary>Como eu recebo?</summary>
-      <div class="inner">Assim que o pagamento é confirmado, o link chega no seu e-mail. Abre no
-        celular, funciona no navegador, não precisa instalar nada. O bônus está dentro.</div>
-    </details>
+    <h2>Não é sobre cobrar o preço mais alto.</h2>
+    <p>É sobre <strong>parar de escolher seu preço no escuro.</strong></p>
+    <p>Você não precisa cobrar o dobro.</p>
+    <p>Não precisa copiar a profissional que cobra mais caro.</p>
+    <p>Não precisa aumentar seu preço amanhã.</p>
+    <p style="margin-top:20px;">Primeiro, você precisa saber:</p>
+    <div class="quiet" style="margin-top:14px;">
+      <p style="font-weight:500; color:var(--wine);">Quanto custa realizar seu atendimento?</p>
+      <p style="font-weight:500; color:var(--wine);">Quanto vale o seu tempo?</p>
+      <p style="font-weight:500; color:var(--wine);">Quanto você precisa cobrar para o seu negócio fazer sentido?</p>
+      <p style="font-weight:500; color:var(--wine); margin-bottom:0;">E como esse preço se compara com o mercado?</p>
+    </div>
+    <p style="margin-top:20px;">Com essas informações em mãos, a decisão deixa de ser um chute.</p>
+    <p><strong>Passa a ser uma decisão baseada em números.</strong></p>
   </section>
 
-  <section class="center">
-    <div class="quiet">
-      <p style="font-family:var(--serif); font-size:20px; color:var(--wine); font-weight:600">
-        Você não precisa de mais um curso para ganhar mais.</p>
-      <p style="font-size:15.5px; color:var(--ink-2)">Precisa cobrar o que o seu trabalho já vale hoje.</p>
-      <a class="cta" data-cta href="#oferta" style="margin-top:8px">Ver meu preço agora — R$ 47</a>
+  <!-- ============ GARANTIA ============ -->
+  <section class="tight">
+    <h2>Faça o teste com os seus próprios números.</h2>
+    <p>Você não precisa acreditar em mim. Coloque seus próprios custos na calculadora. Veja o resultado.
+      Confira a conta. E decida o que faz sentido para o seu negócio.</p>
+
+    <div class="seal" style="margin-top:24px;">
+      <div class="badge"><div><b>7</b><span>dias</span></div></div>
+      <div>
+        <h3>Você testa primeiro. Decide depois.</h3>
+        <p>Se, depois de usar a calculadora, você entender que ela não ajudou você a enxergar seus preços
+          com mais clareza, basta solicitar o reembolso dentro do prazo. Você recebe 100% do seu
+          investimento de volta, sem precisar justificar sua decisão.</p>
+      </div>
     </div>
   </section>
 
-  <hr>
+  <!-- ============ OFERTA ============ -->
+  <section id="oferta">
+    <h2 class="center">Comece a calcular seus preços de forma mais inteligente.</h2>
+    <p class="center" style="max-width:30em; margin:0 auto 26px;">
+      Deixe de escolher seus valores apenas pelo que outras profissionais estão cobrando.
+      Entenda seus custos. Considere seu tempo. Compare com uma referência de mercado.
+      E tenha números para tomar uma decisão.</p>
+
+    <div class="offer">
+      <p class="name">Calculadora Lash Premium</p>
+      <p class="from">Preço de lançamento</p>
+      <p class="old">R$ 197,00</p>
+      <p class="now"><span class="rs">R$</span><span class="n">47</span></p>
+      <p class="inst">à vista — ou 12x de R$ 4,70</p>
+      <p class="pay">Pagamento via Pix ou cartão · Acesso imediato após a confirmação</p>
+
+      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
+      <p class="fine">Preço de lançamento enquanto esta condição estiver disponível.</p>
+
+      <div class="incl">
+        <p class="h">Está incluso</p>
+        <div class="row"><span>Calculadora Lash Premium</span><span>R$ 197</span></div>
+        <div class="row"><span>Kit de mensagens de transição</span><span>bônus</span></div>
+        <div class="row"><span>Acesso vitalício, sem mensalidade</span><span>incluso</span></div>
+        <div class="row"><span>Garantia de 7 dias</span><span>incluso</span></div>
+        <div class="row tot"><span>Você paga hoje</span><span>R$ 47</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section>
+    <h2 class="center">Perguntas frequentes</h2>
+    <div class="asks">
+      <details class="ask">
+        <summary>Preciso instalar algum aplicativo?</summary>
+        <div class="a">Não. A Calculadora Lash Premium funciona diretamente pelo navegador, no celular
+          ou computador.</div>
+      </details>
+      <details class="ask">
+        <summary>Funciona para quem atende em casa?</summary>
+        <div class="a">Sim. Você informa os dados da sua própria realidade de atendimento, seja em casa,
+          em domicílio ou em um salão.</div>
+      </details>
+      <details class="ask">
+        <summary>Funciona para quem está começando?</summary>
+        <div class="a">Sim. Inclusive, pode ser útil para evitar começar cobrando valores escolhidos
+          apenas pelo que outras profissionais estão cobrando.</div>
+      </details>
+      <details class="ask">
+        <summary>Preciso entender de matemática ou finanças?</summary>
+        <div class="a">Não. Você informa os dados solicitados e a ferramenta realiza os cálculos.</div>
+      </details>
+      <details class="ask">
+        <summary>O preço mostrado pela calculadora é obrigatório?</summary>
+        <div class="a">Não. A calculadora apresenta referências com base nas informações inseridas.
+          A decisão final sobre o preço do seu serviço continua sendo sua.</div>
+      </details>
+      <details class="ask">
+        <summary>Posso usar para diferentes técnicas?</summary>
+        <div class="a">Sim. A calculadora cobre Fio a Fio, Híbrido, Volume Brasileiro, Volume Russo e
+          Mega Volume. Você escolhe a técnica e o tempo de atendimento entra automaticamente na conta.</div>
+      </details>
+      <details class="ask">
+        <summary>O acesso é vitalício?</summary>
+        <div class="a">Sim. Depois da compra, você terá acesso à ferramenta sem precisar pagar mensalidade.</div>
+      </details>
+      <details class="ask">
+        <summary>Como recebo meu acesso?</summary>
+        <div class="a">Após a confirmação do pagamento, as instruções de acesso são enviadas para o
+          e-mail informado na compra.</div>
+      </details>
+      <details class="ask">
+        <summary>E se eu não gostar?</summary>
+        <div class="a">Você tem 7 dias de garantia. Se entender que a ferramenta não ajudou você a definir
+          seus preços com mais clareza, pode solicitar o reembolso dentro desse período.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="center">
+    <div class="orn"><i></i><span></span><i></i></div>
+    <h2 style="margin-top:18px;">Seu trabalho merece um preço calculado.</h2>
+    <p class="lede">Não um preço escolhido no chute.</p>
+    <div class="cta-block">
+      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
+      <p class="cta-sub">Acesso imediato · Acesso vitalício · 7 dias de garantia</p>
+    </div>
+  </section>
+
   <footer>
     Lash Premium · produto digital de acesso imediato<br>
     Os valores calculados são referência, baseados nos seus números e em preços praticados na sua
-    região — os preços que você cobra são sempre a sua decisão.
+    região — os preços que você cobra são sempre a sua decisão.<br>
+    Este produto não promete resultado financeiro; ele organiza a sua própria conta.
   </footer>
 
 </div>
 
+<!-- ============ BARRA FIXA ============ -->
+<div class="bar" id="bar">
+  <div class="px"><b>R$ 47</b><span>ou 12x de R$ 4,70</span></div>
+  <a class="cta" href="#oferta" data-cta>Quero calcular meu preço</a>
+</div>
+
 <script>
-  // COLOQUE AQUI O LINK DO CHECKOUT (Kiwify/Hotmart). Enquanto estiver vazio,
+  // ================================================================
+  // COLOQUE AQUI O LINK DO CHECKOUT (Kiwify). Enquanto estiver vazio,
   // os botoes so rolam a pagina ate a secao de preco.
+  // ================================================================
   var CHECKOUT = "";
 
   if (CHECKOUT) {
     var botoes = document.querySelectorAll("[data-cta]");
     for (var i = 0; i < botoes.length; i++) botoes[i].setAttribute("href", CHECKOUT);
   }
+
+  // a barra fixa aparece depois que a pessoa passa do primeiro botao
+  var bar = document.getElementById("bar");
+  function pinta() {
+    if (window.pageYOffset > 520) { bar.classList.add("on"); }
+    else { bar.classList.remove("on"); }
+  }
+  window.addEventListener("scroll", pinta, { passive:true });
+  pinta();
 </script>
+
+</body>
+</html>
