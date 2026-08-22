@@ -638,24 +638,12 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
     for (var i = 0; i < botoes.length; i++) botoes[i].setAttribute("href", CHECKOUT);
   }
 
-  // InitiateCheckout no clique — UM evento so.
-  // Nada de AddToCart junto: dois eventos pra mesma acao pioram a
-  // correspondencia em vez de melhorar.
-  document.addEventListener("click", function (ev) {
-    var el = ev.target;
-    while (el && el !== document) {
-      if (el.tagName === "A" && el.hasAttribute("data-cta")) {
-        if (window.fbq) {
-          fbq("track", "InitiateCheckout",
-            { value: 47.00, currency: "BRL", content_name: "Calculadora Lash Premium" },
-            { eventID: "ic-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) }
-          );
-        }
-        return;
-      }
-      el = el.parentNode;
-    }
-  }, true);
+  // Nao disparamos evento no clique do botao, de proposito.
+  // Medido em 22/08: o pixel da Greenn ja dispara AddToCart, ViewContent
+  // e PageView ao abrir o checkout, no mesmo pixel. Um InitiateCheckout
+  // nosso aqui seria a MESMA etapa do funil medida duas vezes — e evento
+  // redundante piora a correspondencia em vez de ajudar.
+  // O da Greenn e melhor: mede quem chegou, nao quem clicou.
 
   // a barra fixa aparece depois que a pessoa passa do primeiro botao
   var bar = document.getElementById("bar");
