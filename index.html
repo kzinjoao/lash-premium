@@ -104,24 +104,17 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
   .cta-sub { font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.6; }
 
   /* ---- mockup do produto na primeira dobra ---- */
-  .prod { margin:30px auto 0; max-width:244px; }
-  .prod-frame {
-    position:relative; border-radius:30px; padding:9px;
-    background:linear-gradient(160deg, var(--wine) 0%, var(--wine-2) 55%, var(--magenta) 100%);
-    box-shadow:var(--shadow-lg);
-  }
-  /* alto-falante do aparelho — detalhe que faz o olho ler como celular */
-  .prod-frame::before {
-    content:""; position:absolute; top:14px; left:50%; transform:translateX(-50%);
-    width:46px; height:4px; border-radius:4px; background:rgba(255,255,255,.28);
-  }
-  .prod-frame img {
-    display:block; width:100%; height:auto;
-    border-radius:22px; background:var(--card);
-  }
+  /* Sangra além do .wrap no celular: a imagem é 16:9 e, presa aos 20px de
+     padding, as telas dentro dela ficariam pequenas demais pra ler. */
+  .prod { margin:26px -20px 0; }
+  .prod img { display:block; width:100%; height:auto; }
   .prod-cap {
     font-size:12px; color:var(--muted); text-align:center;
-    margin:12px 0 0; line-height:1.55;
+    margin:6px 20px 0; line-height:1.55;
+  }
+  @media (min-width:560px) {
+    .prod { margin:30px auto 0; max-width:560px; }
+    .prod-cap { margin:10px 0 0; }
   }
   .cta-block { margin-top:26px; }
 
@@ -291,27 +284,17 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
       Você não precisa de uma técnica nova, de mais horas na cadeira, nem de uma cliente a mais
       na agenda. Descubra em 2 minutos quanto você está perdendo com o preço que cobra hoje.
     </p>
-    <p class="lede">Não é necessariamente falta de clientes.</p>
-    <p class="lede">Pode ser simplesmente <strong>um preço que não foi calculado de verdade</strong>.</p>
-
     <div class="cta-block">
-      <p style="font-size:17px; color:var(--ink); font-weight:500; max-width:30em; margin:0 auto 22px;">
-        Descubra em poucos minutos quanto você precisa cobrar pelos seus atendimentos
-        considerando <em>seus custos</em>, <em>seu tempo</em> e uma <em>referência de preços do mercado</em>.
-      </p>
-
       <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
       <p class="cta-sub"><strong>De R$ 197 por apenas R$ 47</strong> · Acesso vitalício · 100% online · Garantia de 7 dias</p>
 
-      <!-- Vem DEPOIS do botao de proposito: a imagem tem 658px de altura e,
-           acima do CTA, empurrava o botao pra fora da primeira tela no
-           celular. Assim a pessoa ve promessa -> botao -> prova do produto. -->
+      <!-- Dobra enxuta de proposito: headline -> sub -> preco -> botao -> produto.
+           Os dois ledes curtos e o paragrafo "Descubra em poucos minutos" sairam
+           daqui: o segundo repetia o "Descubra em 2 minutos" da sub-headline. -->
       <figure class="prod">
-        <div class="prod-frame">
-          <img src="mock-calculadora.png" width="344" height="697" loading="eager" decoding="async"
-               alt="Tela da calculadora mostrando o preço ideal calculado, a faixa de preço da cidade e onde o seu preço fica dentro dela.">
-        </div>
-        <figcaption class="prod-cap">A tela que você recebe. Exemplo de volume híbrido em capital.</figcaption>
+        <img src="marca/mockup-produto.png" width="1600" height="900" loading="eager" decoding="async"
+             alt="O que está incluso: a calculadora aberta no notebook, o kit de mensagens de transição e a tela de resultado no celular.">
+        <figcaption class="prod-cap">Tudo o que você recebe. A calculadora, o kit de mensagens e o seu preço na tela.</figcaption>
       </figure>
     </div>
   </header>
