@@ -104,22 +104,22 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
   .cta-sub { font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.6; }
 
   /* ---- mockup do produto na primeira dobra ---- */
-  .mock { margin:30px auto 0; max-width:244px; }
-  .mock-frame {
+  .prod { margin:30px auto 0; max-width:244px; }
+  .prod-frame {
     position:relative; border-radius:30px; padding:9px;
     background:linear-gradient(160deg, var(--wine) 0%, var(--wine-2) 55%, var(--magenta) 100%);
     box-shadow:var(--shadow-lg);
   }
   /* alto-falante do aparelho — detalhe que faz o olho ler como celular */
-  .mock-frame::before {
+  .prod-frame::before {
     content:""; position:absolute; top:14px; left:50%; transform:translateX(-50%);
     width:46px; height:4px; border-radius:4px; background:rgba(255,255,255,.28);
   }
-  .mock-frame img {
+  .prod-frame img {
     display:block; width:100%; height:auto;
     border-radius:22px; background:var(--card);
   }
-  .mock-cap {
+  .prod-cap {
     font-size:12px; color:var(--muted); text-align:center;
     margin:12px 0 0; line-height:1.55;
   }
@@ -306,12 +306,12 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
       <!-- Vem DEPOIS do botao de proposito: a imagem tem 658px de altura e,
            acima do CTA, empurrava o botao pra fora da primeira tela no
            celular. Assim a pessoa ve promessa -> botao -> prova do produto. -->
-      <figure class="mock">
-        <div class="mock-frame">
+      <figure class="prod">
+        <div class="prod-frame">
           <img src="mock-calculadora.png" width="344" height="697" loading="eager" decoding="async"
                alt="Tela da calculadora mostrando o preço ideal calculado, a faixa de preço da cidade e onde o seu preço fica dentro dela.">
         </div>
-        <figcaption class="mock-cap">A tela que você recebe. Exemplo de volume híbrido em capital.</figcaption>
+        <figcaption class="prod-cap">A tela que você recebe. Exemplo de volume híbrido em capital.</figcaption>
       </figure>
     </div>
   </header>
