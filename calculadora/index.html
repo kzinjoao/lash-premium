@@ -419,13 +419,12 @@
       <div class="tabs" id="rTabs">
         <button class="tab on" data-s="caro">“Tá caro”</button>
         <button class="tab" data-s="concorrente">“Fulana cobra menos”</button>
-        <button class="tab" data-s="aumento">Avisar do aumento</button>
         <button class="tab" data-s="desconto">Pedido de desconto</button>
       </div>
       <div class="speech" id="rSpeech">—</div>
       <div class="copyrow"><button class="copy" id="rCopy">Copiar</button><span class="copied" id="rCopied">Copiado ✓</span></div>
       <p class="note">Nenhum desses dá desconto. Todos oferecem uma opção mais barata — porque desconto ensina a cliente a pedir desconto na próxima.</p>
-      <p class="teaser" id="rTeaser" hidden>Esse é um dos 14 textos do seu kit — tem um pra cada tipo de cliente. <a href="#bonus">Ver o kit ↓</a></p>
+      <p class="teaser" id="rTeaser">Pra avisar do preço novo antes que ela pergunte, o seu kit tem 14 textos prontos — um pra cada tipo de cliente. <a href="#bonus">Ver o kit ↓</a></p>
     </div>
 
     <div class="bonus" id="bonus">
@@ -635,7 +634,6 @@
     return {
       caro: caro[tecKey] || caro.brasileiro,
       concorrente: "Eu sei que tem lugar cobrando menos, e eu não vou falar mal de ninguém.\n\nO que está no meu preço é isto: material que eu escolho e testo, o tempo que a sua aplicação precisa — eu não acelero pra encaixar mais gente no dia — e o cuidado de não danificar o seu cílio natural.\n\nSe quiser comparar, compara o resultado 15 dias depois. É ali que a diferença aparece.\n\nVou ficar feliz de te atender quando fizer sentido pra você. 💛",
-      aumento: "Oi, [nome]! Tudo bem?\n\nEstou avisando com antecedência: a partir de [data], o " + tecNome + " passa a ser " + preco + ".\n\nFaz tempo que eu não reajusto e, nesse período, material e formação subiram bastante — segurei o quanto deu. Continua tudo igual: o mesmo cuidado, o mesmo tempo reservado só pra você.\n\nSe quiser, dá pra garantir o valor atual agendando ainda este mês.\n\nObrigada por confiar em mim esse tempo todo. 💛",
       desconto: "Eu entendo, de verdade.\n\nEu não trabalho com desconto — não seria justo com quem paga o valor cheio, e eu prefiro ser previsível com você.\n\nO que eu posso fazer é te oferecer o que cabe melhor agora: uma técnica mais leve, ou a manutenção mais espaçada.\n\nE se preferir esperar pra fazer o completo, seu horário fica guardado. Sem pressa. 💛"
     };
   }
@@ -647,7 +645,6 @@
       for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove("on");
       this.classList.add("on");
       if (cur) el("rSpeech").textContent = cur[this.getAttribute("data-s")];
-      el("rTeaser").hidden = this.getAttribute("data-s") !== "aumento";
       el("rCopied").classList.remove("on");
     });
   }
@@ -835,7 +832,6 @@
     var sel = el("rTabs").querySelector(".tab.on");
     var aba = sel ? sel.getAttribute("data-s") : "caro";
     el("rSpeech").textContent = cur[aba];
-    el("rTeaser").hidden = aba !== "aumento";
   }
 })();
 </script>
