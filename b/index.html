@@ -97,10 +97,13 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
   /* ---------- topo ---------- */
   header { position:relative; padding:44px 0 54px; overflow:hidden; }
   /* círculo magenta que sangra pelo canto — a forma que dá o tom do estilo */
-  header::before { content:""; position:absolute; top:-120px; right:-130px;
+  header::before { content:""; position:absolute; top:-186px; right:-140px;
     width:330px; height:330px; border-radius:50%; background:var(--magenta);
     z-index:0; }
   header .wrap { position:relative; z-index:1; }
+  /* o eyebrow do topo é preto, não magenta: magenta sobre o círculo magenta
+     simplesmente desaparece */
+  header .eyebrow { color:var(--preto); }
   header .logo { width:54px; height:54px; margin:0 0 26px; display:block; }
 
   .prod { margin:30px -22px 0; }
