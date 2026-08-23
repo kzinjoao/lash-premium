@@ -104,7 +104,7 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
   .cta-sub { font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.6; }
 
   /* ---- mockup do produto na primeira dobra ---- */
-  .mock { margin:0 auto 26px; max-width:268px; }
+  .mock { margin:30px auto 0; max-width:244px; }
   .mock-frame {
     position:relative; border-radius:30px; padding:9px;
     background:linear-gradient(160deg, var(--wine) 0%, var(--wine-2) 55%, var(--magenta) 100%);
@@ -300,6 +300,12 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
         considerando <em>seus custos</em>, <em>seu tempo</em> e uma <em>referência de preços do mercado</em>.
       </p>
 
+      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
+      <p class="cta-sub">R$47 à vista · Acesso vitalício · 100% online · Garantia de 7 dias</p>
+
+      <!-- Vem DEPOIS do botao de proposito: a imagem tem 658px de altura e,
+           acima do CTA, empurrava o botao pra fora da primeira tela no
+           celular. Assim a pessoa ve promessa -> botao -> prova do produto. -->
       <figure class="mock">
         <div class="mock-frame">
           <img src="mock-calculadora.png" width="344" height="697" loading="eager" decoding="async"
@@ -307,9 +313,6 @@ src="https://www.facebook.com/tr?id=2355299991668255&ev=PageView&noscript=1"></n
         </div>
         <figcaption class="mock-cap">A tela que você recebe. Exemplo de volume híbrido em capital.</figcaption>
       </figure>
-
-      <a class="cta" href="#oferta" data-cta>Quero calcular meu preço agora</a>
-      <p class="cta-sub">R$47 à vista · Acesso vitalício · 100% online · Garantia de 7 dias</p>
     </div>
   </header>
 
